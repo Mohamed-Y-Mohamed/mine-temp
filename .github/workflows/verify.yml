@@ -46,6 +46,7 @@ jobs:
 
   check:
     needs: plan
+    if: needs.plan.outputs.per_repo != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -99,7 +100,7 @@ jobs:
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
-          pattern: part-${{ needs.plan.outputs.list }}-*
+          name: ${{ needs.plan.outputs.list }}
           path: b
           run-id: ${{ needs.plan.outputs.run_id }}
           github-token: ${{ github.token }}
@@ -113,7 +114,7 @@ jobs:
           same, diff = 0, []
           for f in sorted(glob.glob("a/*/report.xlsx")):
               name = f.split("/")[1]
-              g = f"b/part-{os.environ['LIST']}-{name}/report.xlsx"
+              g = f"b/{name}/report.xlsx"
               if not os.path.exists(g):
                   diff.append(f"{name}: missing in second run"); continue
               wa, wb = openpyxl.load_workbook(f, read_only=True), openpyxl.load_workbook(g, read_only=True)
@@ -130,7 +131,7 @@ jobs:
 
   collect:
     needs: [plan, check]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.per_repo != '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
