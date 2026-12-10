@@ -1,0 +1,167 @@
+# Independent accuracy check of a finished "Mine repos" run.
+# Start it by pushing verify/run.txt with three lines:  list=result-250  run_id=<mining run id>  per_repo=20
+# Each repo's report is re-checked with plain git (verify/check_repo.py, no tdd-miner code) and the
+# checked pairs are committed back to verify/<list>/checked_pairs.csv.
+name: Verify results
+
+on:
+  push:
+    paths:
+      - "verify/run.txt"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.read.outputs.names }}
+      list: ${{ steps.read.outputs.list }}
+      run_id: ${{ steps.read.outputs.run_id }}
+      per_repo: ${{ steps.read.outputs.per_repo }}
+      compare: ${{ steps.read.outputs.compare }}
+      compare_run_id: ${{ steps.read.outputs.compare_run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          cfg = dict(l.strip().split("=", 1) for l in open("verify/run.txt") if "=" in l)
+          names = []
+          for line in open(f"run/{cfg['list']}.txt", encoding="utf-8"):
+              line = line.split("#", 1)[0].strip()
+              if line:
+                  name = re.sub(r"\.git$", "", line.split()[0].rstrip("/").rsplit("/", 1)[-1])
+                  if name not in names:
+                      names.append(name)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("names=" + json.dumps(names) + "\n")
+              for k in ("list", "run_id", "per_repo", "compare", "compare_run_id"):
+                  f.write(f"{k}={cfg.get(k, '')}\n")
+          print(len(names), "repos")
+          PY
+
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names) }}
+    name: check ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: part-${{ needs.plan.outputs.list }}-${{ matrix.name }}
+          path: report
+          run-id: ${{ needs.plan.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl
+      - name: Clone and check
+        env:
+          NAME: ${{ matrix.name }}
+          LIST: ${{ needs.plan.outputs.list }}
+          PER_REPO: ${{ needs.plan.outputs.per_repo }}
+        run: |
+          URL=$(grep -E "/$NAME(\.git)?/?(\s|$)" "run/$LIST.txt" | head -1 | awk '{print $1}')
+          mkdir -p out
+          if [ ! -f report/report.xlsx ]; then echo "repo,repo_pairs_total" > "out/$NAME.csv"; echo "$NAME,no report" >> "out/$NAME.csv"; exit 0; fi
+          NPAIRS=$(python3 -c "import openpyxl; print(openpyxl.load_workbook('report/report.xlsx', read_only=True)['pairs'].max_row - 1)")
+          if [ "$NPAIRS" = "0" ]; then echo "repo,repo_pairs_total" > "out/$NAME.csv"; echo "$NAME,0" >> "out/$NAME.csv"; exit 0; fi
+          git clone --quiet --no-checkout "$URL" "$NAME"
+          if python3 -c "import openpyxl,sys; ws=openpyxl.load_workbook('report/report.xlsx', read_only=True)['pairs']; h=next(ws.iter_rows(values_only=True)); i=h.index('history_source'); sys.exit(0 if any(r[i]=='pr' for r in ws.iter_rows(min_row=2, values_only=True)) else 1)"; then
+            git -C "$NAME" fetch --quiet origin '+refs/pull/*/head:refs/pull/*/head' || true
+          fi
+          python3 verify/check_repo.py "$NAME" report/report.xlsx "out/$NAME.csv" "$PER_REPO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ matrix.name }}
+          path: out
+          retention-days: 3
+
+  consistency:
+    needs: plan
+    if: needs.plan.outputs.compare != ''
+    runs-on: ubuntu-latest
+    name: same answers in ${{ needs.plan.outputs.compare }} and ${{ needs.plan.outputs.list }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.compare }}
+          path: a
+          run-id: ${{ needs.plan.outputs.compare_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ needs.plan.outputs.list }}-*
+          path: b
+          run-id: ${{ needs.plan.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl
+      - name: Compare every table of every repo in both runs
+        env:
+          LIST: ${{ needs.plan.outputs.list }}
+        run: |
+          python3 - <<'PY'
+          import glob, os, openpyxl
+          same, diff = 0, []
+          for f in sorted(glob.glob("a/*/report.xlsx")):
+              name = f.split("/")[1]
+              g = f"b/part-{os.environ['LIST']}-{name}/report.xlsx"
+              if not os.path.exists(g):
+                  diff.append(f"{name}: missing in second run"); continue
+              wa, wb = openpyxl.load_workbook(f, read_only=True), openpyxl.load_workbook(g, read_only=True)
+              for t in ("pairs", "not_pairs", "pr_map", "pair_extras", "pr_extras", "run_info"):
+                  ra = [r for r in wa[t].iter_rows(values_only=True)]
+                  rb = [r for r in wb[t].iter_rows(values_only=True)]
+                  if t == "run_info":
+                      ra, rb = [r[:3] for r in ra], [r[:3] for r in rb]
+                  if ra == rb: same += 1
+                  else: diff.append(f"{name}/{t}: {len(ra)} vs {len(rb)} rows")
+          print(f"identical tables: {same}; different: {len(diff)}")
+          for d in diff: print("  ", d)
+          PY
+
+  collect:
+    needs: [plan, check]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: check-*
+          path: parts
+          merge-multiple: true
+      - name: Merge and commit
+        env:
+          LIST: ${{ needs.plan.outputs.list }}
+        run: |
+          mkdir -p "verify/$LIST"
+          python3 - <<'PY'
+          import csv, glob, os
+          rows, empty = [], []
+          for f in sorted(glob.glob("parts/*.csv")):
+              r = list(csv.DictReader(open(f)))
+              if r and r[0].get("test_path"):
+                  rows += r
+              else:
+                  empty += [(os.path.basename(f)[:-4], r[0]["repo_pairs_total"] if r else "?")]
+          out = f"verify/{os.environ['LIST']}"
+          with open(f"{out}/checked_pairs.csv", "w", newline="") as fh:
+              w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+              w.writeheader(); w.writerows(rows)
+          with open(f"{out}/repos_without_pairs.csv", "w", newline="") as fh:
+              w = csv.writer(fh); w.writerow(["repo", "pairs"]); w.writerows(empty)
+          print(len(rows), "checked pairs;", len(empty), "repos without pairs or report")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "verify/$LIST"
+          git commit -m "Independent check of $LIST" && git push
