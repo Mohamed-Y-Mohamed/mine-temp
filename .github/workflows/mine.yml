@@ -1,0 +1,150 @@
+# Mine every repo in a list on GitHub's free runners: one machine per repo, up to 20 at once.
+#
+# Start a run either way:
+#   - push a list file into the run/ folder (e.g. run/result-30.txt); every list changed in that push runs, or
+#   - Actions tab -> "Mine repos" -> "Run workflow" -> type the list file.
+# The results download is named after the list file: run/result-30.txt -> artifact "result-30".
+#
+# Repos without a commit in the list are pinned to the last main-branch commit before SNAPSHOT,
+# so everyone analyses the same history (the 6 Dec 2026 sample snapshot by default).
+name: Mine repos
+
+on:
+  push:
+    paths:
+      - "run/*.txt"
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Repo list file (one URL per line, optional commit after it)"
+        default: "run/result-30.txt"
+        required: true
+
+env:
+  SNAPSHOT: "2026-12-06T17:24:02Z"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      repos: ${{ steps.read.outputs.repos }}
+      lists: ${{ steps.read.outputs.lists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: read
+        name: Read the repo list(s)
+        env:
+          INPUT_LIST: ${{ inputs.list }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, subprocess
+          if os.environ.get("INPUT_LIST"):
+              lists = [os.environ["INPUT_LIST"]]
+          else:
+              before = os.environ.get("BEFORE", "")
+              if not before or set(before) == {"0"}:
+                  changed = subprocess.run(["git", "ls-files", "run"], capture_output=True, text=True).stdout
+              else:
+                  changed = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", before, "HEAD", "--", "run"],
+                                           capture_output=True, text=True).stdout
+              lists = sorted(p for p in changed.split() if re.fullmatch(r"run/[^/]+\.txt", p))
+          repos = []
+          for path in lists:
+              label = os.path.basename(path)[:-4]
+              seen = set()
+              for line in open(path, encoding="utf-8"):
+                  line = line.split("#", 1)[0].strip()
+                  if not line:
+                      continue
+                  url, *pin = line.split()
+                  name = re.sub(r"\.git$", "", url.rstrip("/").rsplit("/", 1)[-1])
+                  if name not in seen:
+                      seen.add(name)
+                      repos.append({"list": label, "name": name, "url": url, "pin": pin[0] if pin else ""})
+              print(f"{path}: {len(seen)} repos")
+          if not repos:
+              raise SystemExit("No repos to mine")
+          if len(repos) > 256:
+              raise SystemExit(f"{len(repos)} repos in one run: GitHub allows 256, push the lists separately")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("repos=" + json.dumps(repos) + "\n")
+              f.write("lists=" + json.dumps(sorted({r["list"] for r in repos})) + "\n")
+          EOF
+
+  mine:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        repo: ${{ fromJSON(needs.plan.outputs.repos) }}
+    name: ${{ matrix.repo.list }} / ${{ matrix.repo.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pin to the snapshot
+        env:
+          URL: ${{ matrix.repo.url }}
+          PIN: ${{ matrix.repo.pin }}
+        run: |
+          if [ -z "$PIN" ]; then
+            git clone --quiet --filter=tree:0 --no-checkout "$URL" pinrepo
+            PIN=$(git -C pinrepo rev-list -1 --first-parent --before="$SNAPSHOT" HEAD)
+            rm -rf pinrepo
+          fi
+          echo "$URL $PIN" > one.txt
+          echo "pinned: $(cat one.txt)"
+      - name: Mine ${{ matrix.repo.name }}
+        env:
+          NAME: ${{ matrix.repo.name }}
+        run: |
+          python mine.py one.txt --jobs 1
+          mkdir -p "results/$NAME"
+          cp results/run_log.csv "results/$NAME/run_log.csv"
+          tail -1 results/run_log.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.repo.list }}-${{ matrix.repo.name }}
+          path: results/${{ matrix.repo.name }}
+          if-no-files-found: warn
+          retention-days: 3
+
+  collect:
+    needs: [plan, mine]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        list: ${{ fromJSON(needs.plan.outputs.lists) }}
+    name: collect ${{ matrix.list }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ matrix.list }}-*
+          path: parts
+      - name: One folder per repo and one run log
+        env:
+          LIST: ${{ matrix.list }}
+        run: |
+          mkdir -p "$LIST"
+          for d in parts/part-"$LIST"-*; do mv "$d" "$LIST/${d#parts/part-$LIST-}"; done
+          cd "$LIST"
+          first=$(ls */run_log.csv | head -1)
+          head -1 "$first" > run_log.csv
+          for f in */run_log.csv; do tail -n +2 "$f" >> run_log.csv; rm "$f"; done
+          echo "$(ls */report.xlsx 2>/dev/null | wc -l) reports, $(grep -c ',failed,' run_log.csv || true) failed"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.list }}
+          path: ${{ matrix.list }}
+          retention-days: 30

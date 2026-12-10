@@ -1,0 +1,45 @@
+{
+  "input_dataset": "jvm_language_candidate_dataset.csv",
+  "input_dataset_sha256": "c0037cc7c305e77063cfdf9466b8a92b772621560115f627531f46f4c3175668",
+  "sampling_unit": "repository",
+  "sample_population": "Java primary-language repositories",
+  "java_population_size": 1051,
+  "sample_size": 250,
+  "seed": 104,
+  "method": "Java-only empirical size quartiles; deterministic weighted round-robin allocation and SHA-256 seeded repository order. Same-seed samples are nested.",
+  "java_size_quartile_cutpoints_kb": {
+    "q1_kb": 195.0,
+    "q2_kb": 1023.0,
+    "q3_kb": 12024.0
+  },
+  "java_population_by_size_stratum": {
+    "Q1": 264,
+    "Q2": 262,
+    "Q3": 262,
+    "Q4": 263
+  },
+  "sample_by_size_stratum": {
+    "Q1": 63,
+    "Q4": 63,
+    "Q3": 62,
+    "Q2": 62
+  },
+  "sample_activity_recency_counts": {
+    "under_1y": 191,
+    "over_3y": 21,
+    "1_to_3y": 38
+  },
+  "sample_archive_status_counts_descriptive_only": {
+    "true": 30,
+    "false": 220
+  },
+  "activity_recency_rule": "Compared pushed_at with that row's GitHub metadata collection time: under_1y, 1_to_3y, over_3y, or unknown. Activity does not affect selection.",
+  "non_java_jvm_census_size": 73,
+  "non_java_jvm_census_file": "non_java_jvm_census.csv",
+  "outputs": {
+    "sample_csv": "java_sample_n250_seed104.csv",
+    "sample_links_txt": "java_sample_n250_seed104.txt",
+    "metadata_json": "java_sample_n250_seed104.json"
+  },
+  "generated_at_utc": "2026-12-10T20:15:19.891212Z"
+}
