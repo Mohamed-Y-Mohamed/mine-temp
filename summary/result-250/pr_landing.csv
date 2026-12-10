@@ -1,0 +1,711 @@
+repo,landed_as,count
+activemq,merged,799
+activemq,not landed,1118
+activemq,one commit (same content),194
+activemq,squashed (title),666
+ant-antlibs-antunit,merged,2
+ant-antlibs-props,merged,1
+ant-antlibs-props,not landed,2
+ant-easyant-core,merged,3
+ant-easyant-core,one commit (same content),1
+ant-easyant-easyant4e,merged,1
+aries,merged,117
+aries,not landed,367
+aries,one commit (same content),384
+aries,squashed (title),121
+artemis-examples,not landed,14
+artemis-examples,one commit (same content),21
+artemis-examples,squashed (title),4
+asterixdb-graph,not landed,1
+axis-axis2-java-rampart,merged,19
+axis-axis2-java-rampart,not landed,9
+axis-axis2-java-sandesha,merged,1
+axis-axis2-java-sandesha,not landed,3
+axis-axis2-java-savan,merged,1
+axis-axis2-java-savan,not landed,3
+beam-starter-java,merged,74
+beam-starter-java,not landed,100
+beam-starter-java,squashed (title),12
+bval,merged,152
+bval,not landed,62
+bval,one commit (same content),46
+bval,squashed (title),31
+camel,merged,982
+camel,not landed,7326
+camel,one commit (same content),8287
+camel,squashed (title),15087
+camel-kafka-connector,merged,264
+camel-kafka-connector,not landed,481
+camel-kafka-connector,one commit (same content),386
+camel-kafka-connector,squashed (title),125
+cassandra-ecosystem,not landed,2
+cassandra-ecosystem,squashed (title),1
+cassandra-harry,not landed,23
+cassandra-harry,one commit (same content),9
+causeway-app-simpleapp,merged,5
+causeway-app-simpleapp,not landed,6
+cayenne-examples,merged,8
+cayenne-examples,not landed,5
+celeborn,merged,7
+celeborn,not landed,722
+celeborn,one commit (same content),1859
+celeborn,squashed (title),883
+commons-dbutils,merged,38
+commons-dbutils,not landed,137
+commons-dbutils,one commit (same content),2
+commons-dbutils,squashed (title),243
+commons-digester,merged,151
+commons-digester,not landed,89
+commons-digester,one commit (same content),1
+commons-digester,squashed (title),52
+commons-geometry,merged,152
+commons-geometry,not landed,114
+commons-geometry,one commit (same content),34
+commons-geometry,squashed (title),5
+commons-graph,merged,32
+commons-graph,not landed,14
+commons-graph,one commit (same content),1
+commons-graph,squashed (title),7
+commons-io,merged,13
+commons-io,not landed,251
+commons-io,one commit (same content),73
+commons-io,squashed (title),616
+commons-jelly,merged,76
+commons-jelly,not landed,28
+commons-jelly,one commit (same content),4
+commons-jelly,squashed (title),11
+commons-jexl,merged,367
+commons-jexl,not landed,58
+commons-jexl,one commit (same content),5
+commons-jxpath,merged,236
+commons-jxpath,not landed,60
+commons-jxpath,one commit (same content),5
+commons-jxpath,squashed (title),6
+commons-math,merged,89
+commons-math,not landed,177
+commons-math,one commit (same content),56
+commons-math,squashed (title),42
+commons-parent,merged,22
+commons-parent,not landed,143
+commons-parent,one commit (same content),7
+commons-parent,squashed (title),559
+commons-secure-xml,merged,44
+commons-secure-xml,not landed,17
+commons-secure-xml,one commit (same content),3
+commons-secure-xml,squashed (title),60
+commons-statistics,merged,62
+commons-statistics,not landed,44
+commons-statistics,one commit (same content),24
+commons-statistics,squashed (title),15
+cordova-plugin-compat,one commit (same content),3
+cordova-plugin-inappbrowser,merged,99
+cordova-plugin-inappbrowser,not landed,258
+cordova-plugin-inappbrowser,one commit (same content),73
+cordova-plugin-inappbrowser,squashed (title),149
+creadur-rat,merged,583
+creadur-rat,not landed,135
+creadur-rat,one commit (same content),4
+creadur-rat,squashed (title),90
+ctakes,merged,14
+ctakes,not landed,15
+ctakes,one commit (same content),1
+cxf-site,merged,1
+cxf-site,not landed,3
+datasketches-java-common,not landed,1
+datasketches-memory16,merged,2
+datasketches-memory16,not landed,3
+datasketches-vector,merged,17
+datasketches-vector,not landed,2
+directory-buildtools,merged,1
+directory-scimple,merged,612
+directory-scimple,not landed,267
+directory-scimple,one commit (same content),357
+directory-scimple,squashed (title),33
+doris,merged,136
+doris,not landed,27410
+doris,one commit (same content),1125
+doris,squashed (title),32366
+doris-manager,merged,1
+doris-manager,not landed,12
+doris-manager,squashed (title),57
+dubbo-ai,merged,9
+dubbo-ai,not landed,2
+dubbo-benchmark,merged,6
+dubbo-benchmark,not landed,26
+dubbo-benchmark,one commit (same content),1
+dubbo-benchmark,squashed (title),17
+dubbo-proxy,merged,5
+dubbo-proxy,not landed,10
+dubbo-spi-samples,not landed,4
+dubbo-spi-samples,squashed (title),20
+dubbo-spring-boot-project,merged,36
+dubbo-spring-boot-project,not landed,108
+dubbo-spring-boot-project,one commit (same content),7
+dubbo-spring-boot-project,squashed (title),76
+empire-db,merged,9
+empire-db,not landed,11
+empire-db,one commit (same content),2
+felix-atomos,merged,47
+felix-atomos,not landed,8
+felix-atomos,one commit (same content),5
+felix-atomos,squashed (title),1
+felix-dev,merged,183
+felix-dev,not landed,159
+felix-dev,one commit (same content),32
+felix-dev,squashed (title),247
+fineract-cn-accounting,merged,18
+fineract-cn-accounting,not landed,6
+fineract-cn-api,merged,8
+fineract-cn-api,not landed,6
+fineract-cn-default-setup,merged,10
+fineract-cn-default-setup,not landed,1
+fineract-cn-identity,merged,18
+fineract-cn-identity,not landed,2
+fineract-cn-identity,one commit (same content),1
+fineract-cn-portfolio,merged,20
+fineract-cn-portfolio,not landed,3
+fineract-cn-portfolio,squashed (title),1
+fineract-cn-rhythm,merged,15
+fineract-cn-rhythm,not landed,4
+fineract-cn-rhythm,squashed (title),1
+fineract-cn-test,merged,11
+fineract-cn-test,not landed,5
+flex-blazeds,merged,1
+flex-blazeds,not landed,13
+flex-blazeds,one commit (same content),4
+flink-benchmarks,merged,1
+flink-benchmarks,not landed,52
+flink-benchmarks,one commit (same content),59
+flink-benchmarks,squashed (title),21
+flink-connector-elasticsearch,merged,1
+flink-connector-elasticsearch,not landed,78
+flink-connector-elasticsearch,one commit (same content),77
+flink-connector-elasticsearch,squashed (title),17
+flink-statefun,merged,18
+flink-statefun,not landed,196
+flink-statefun,one commit (same content),131
+flink-statefun,squashed (title),2
+freemarker-generator,merged,5
+freemarker-generator,not landed,5
+freemarker-generator,one commit (same content),3
+freemarker-generator,squashed (title),36
+freemarker-online-tester,merged,10
+freemarker-online-tester,not landed,1
+geronimo-javamail,merged,4
+geronimo-javamail,not landed,1
+geronimo-jcache-simple,merged,2
+geronimo-jcache-simple,not landed,1
+geronimo-mail,merged,1
+geronimo-mail,not landed,1
+geronimo-mail,squashed (title),2
+geronimo-openapi,merged,10
+geronimo-openapi,not landed,12
+geronimo-openapi,one commit (same content),4
+geronimo-txmanager,merged,4
+geronimo-txmanager,not landed,6
+gobblin,merged,1085
+gobblin,not landed,462
+gobblin,one commit (same content),1126
+gobblin,squashed (title),1237
+hadoop-cloudstore,merged,9
+hadoop-cloudstore,not landed,28
+hadoop-cloudstore,squashed (title),18
+httpcomponents-client,merged,24
+httpcomponents-client,not landed,482
+httpcomponents-client,one commit (same content),351
+httpcomponents-client,squashed (title),136
+hugegraph-commons,merged,3
+hugegraph-commons,not landed,14
+hugegraph-commons,one commit (same content),12
+hugegraph-commons,squashed (title),108
+hugegraph-toolchain,merged,5
+hugegraph-toolchain,not landed,249
+hugegraph-toolchain,one commit (same content),15
+hugegraph-toolchain,squashed (title),448
+ignite-abbrev-plugin,not landed,2
+incubator-baremaps,merged,153
+incubator-baremaps,not landed,143
+incubator-baremaps,one commit (same content),18
+incubator-baremaps,squashed (title),289
+incubator-graphar,merged,6
+incubator-graphar,not landed,70
+incubator-graphar,one commit (same content),6
+incubator-graphar,squashed (title),471
+incubator-hivemall,merged,4
+incubator-hivemall,not landed,61
+incubator-hivemall,one commit (same content),185
+incubator-kie,merged,194
+incubator-kie,not landed,971
+incubator-kie,one commit (same content),68
+incubator-kie,squashed (title),5471
+incubator-kie-optaplanner,merged,130
+incubator-kie-optaplanner,not landed,1376
+incubator-kie-optaplanner,one commit (same content),752
+incubator-kie-optaplanner,squashed (title),990
+incubator-nlpcraft-java-client,merged,2
+incubator-nlpcraft-java-client,not landed,3
+incubator-optiq-csv,not landed,8
+incubator-retired-blur,merged,2
+incubator-retired-blur,not landed,8
+incubator-retired-blur,one commit (same content),3
+incubator-retired-edgent,merged,324
+incubator-retired-edgent,not landed,23
+incubator-retired-edgent,one commit (same content),7
+incubator-retired-pirk,not landed,50
+incubator-retired-pirk,one commit (same content),70
+incubator-retired-tamaya,merged,39
+incubator-retired-tamaya,not landed,11
+incubator-retired-tamaya,one commit (same content),6
+incubator-retired-tamaya-extensions,merged,30
+incubator-retired-tamaya-extensions,not landed,7
+incubator-retired-tamaya-extensions,one commit (same content),3
+incubator-taverna-plugin-gis,merged,2
+incubator-taverna-plugin-gis,not landed,9
+incubator-taverna-workbench,merged,4
+incubator-taverna-workbench,not landed,6
+incubator-taverna-workbench,one commit (same content),1
+incubator-taverna-workbench-common-activities,not landed,1
+incubator-xtable,merged,2
+incubator-xtable,not landed,188
+incubator-xtable,one commit (same content),123
+incubator-xtable,squashed (title),318
+jackrabbit-filevault,merged,6
+jackrabbit-filevault,not landed,165
+jackrabbit-filevault,one commit (same content),73
+jackrabbit-filevault,squashed (title),239
+james-jspf,merged,3
+james-jspf,not landed,25
+james-jspf,one commit (same content),18
+james-jspf,squashed (title),1
+james-mime4j,merged,15
+james-mime4j,not landed,58
+james-mime4j,one commit (same content),37
+james-mime4j,squashed (title),48
+james-postage,merged,2
+james-postage,not landed,2
+juneau-petstore,merged,11
+juneau-petstore,not landed,4
+karaf,merged,1419
+karaf,not landed,991
+karaf,one commit (same content),127
+karaf,squashed (title),570
+karaf-boot,not landed,3
+karaf-jclouds-cli,not landed,2
+karaf-reactive-components,not landed,4
+karaf-webconsole,not landed,5
+karaf-winegrower,merged,25
+karaf-winegrower,not landed,6
+karaf-winegrower,squashed (title),4
+knox,merged,30
+knox,not landed,298
+knox,one commit (same content),44
+knox,squashed (title),1193
+kyuubi-shaded,not landed,13
+kyuubi-shaded,one commit (same content),57
+logging-flume-hadoop,not landed,7
+logging-flume-hadoop,squashed (title),5
+logging-flume-jms,merged,2
+logging-flume-jms,not landed,2
+logging-flume-jms,one commit (same content),1
+logging-flume-jms,squashed (title),4
+logging-flume-kafka,merged,1
+logging-flume-kafka,not landed,4
+logging-flume-kafka,squashed (title),7
+logging-flume-legacy,not landed,1
+logging-flume-legacy,squashed (title),3
+logging-flume-mongodb,not landed,9
+logging-flume-mongodb,squashed (title),18
+logging-flume-samples,not landed,1
+logging-flume-samples,squashed (title),4
+logging-flume-scribe,squashed (title),1
+logging-jdk,merged,2
+logging-jdk,not landed,17
+logging-log4j-tools,merged,69
+logging-log4j-tools,not landed,50
+logging-log4j-tools,one commit (same content),2
+logging-log4j-tools,squashed (title),60
+logging-slf4j,merged,2
+logging-slf4j,not landed,24
+logging-slf4j,squashed (title),1
+lucene,merged,22
+lucene,not landed,1290
+lucene,one commit (same content),48
+lucene,squashed (title),3787
+manifoldcf,merged,40
+manifoldcf,not landed,157
+manifoldcf,one commit (same content),1
+manifoldcf-integration-elasticsearch,not landed,9
+manifoldcf-integration-elasticsearch-1.5,not landed,9
+manifoldcf-integration-solr-3.x,not landed,11
+manifoldcf-integration-solr-5.x,not landed,3
+manifoldcf-integration-solr-9x,not landed,3
+maven,merged,81
+maven,not landed,2872
+maven,one commit (same content),577
+maven,squashed (title),1901
+maven-artifact-plugin,merged,5
+maven-artifact-plugin,not landed,60
+maven-artifact-plugin,one commit (same content),78
+maven-artifact-plugin,squashed (title),46
+maven-assembly-plugin,merged,8
+maven-assembly-plugin,not landed,147
+maven-assembly-plugin,one commit (same content),122
+maven-assembly-plugin,squashed (title),134
+maven-changelog-plugin,not landed,45
+maven-changelog-plugin,one commit (same content),55
+maven-changelog-plugin,squashed (title),26
+maven-checkstyle-plugin,merged,34
+maven-checkstyle-plugin,not landed,112
+maven-checkstyle-plugin,one commit (same content),105
+maven-checkstyle-plugin,squashed (title),76
+maven-dependency-analyzer,merged,5
+maven-dependency-analyzer,not landed,73
+maven-dependency-analyzer,one commit (same content),92
+maven-dependency-analyzer,squashed (title),74
+maven-deploy-plugin,merged,2
+maven-deploy-plugin,not landed,194
+maven-deploy-plugin,one commit (same content),63
+maven-deploy-plugin,squashed (title),26
+maven-enforcer,merged,12
+maven-enforcer,not landed,139
+maven-enforcer,one commit (same content),268
+maven-enforcer,squashed (title),129
+maven-gpg-plugin,merged,7
+maven-gpg-plugin,not landed,75
+maven-gpg-plugin,one commit (same content),59
+maven-gpg-plugin,squashed (title),74
+maven-hocon-extension,merged,11
+maven-hocon-extension,not landed,11
+maven-hocon-extension,one commit (same content),16
+maven-hocon-extension,squashed (title),1
+maven-plugin-testing,merged,1
+maven-plugin-testing,not landed,93
+maven-plugin-testing,one commit (same content),58
+maven-plugin-testing,squashed (title),63
+maven-project-info-reports-plugin,merged,27
+maven-project-info-reports-plugin,not landed,73
+maven-project-info-reports-plugin,one commit (same content),95
+maven-project-info-reports-plugin,squashed (title),47
+maven-release,merged,37
+maven-release,not landed,147
+maven-release,one commit (same content),128
+maven-release,squashed (title),93
+maven-resolver,merged,26
+maven-resolver,not landed,498
+maven-resolver,one commit (same content),170
+maven-resolver,squashed (title),814
+maven-resolver-ant-tasks,merged,6
+maven-resolver-ant-tasks,not landed,53
+maven-resolver-ant-tasks,one commit (same content),43
+maven-resolver-ant-tasks,squashed (title),50
+maven-resources-plugin,merged,4
+maven-resources-plugin,not landed,180
+maven-resources-plugin,one commit (same content),56
+maven-resources-plugin,squashed (title),42
+maven-scm,merged,55
+maven-scm,not landed,141
+maven-scm,one commit (same content),150
+maven-scm,squashed (title),87
+maven-scripting-plugin,merged,1
+maven-scripting-plugin,not landed,23
+maven-scripting-plugin,one commit (same content),29
+maven-scripting-plugin,squashed (title),26
+maven-wagon,merged,24
+maven-wagon,not landed,240
+maven-wagon,one commit (same content),99
+maven-wagon,squashed (title),54
+maven-wrapper,merged,1
+maven-wrapper,not landed,103
+maven-wrapper,one commit (same content),112
+maven-wrapper,squashed (title),97
+myfaces-extval,not landed,17
+myfaces-extval,squashed (title),1
+myfaces-html5,squashed (title),4
+netbeans-html4j,merged,46
+netbeans-html4j,not landed,10
+netbeans-html4j,one commit (same content),1
+netbeans-html4j,squashed (title),3
+opennlp,merged,84
+opennlp,not landed,425
+opennlp,one commit (same content),322
+opennlp,squashed (title),745
+opennlp-sandbox,merged,11
+opennlp-sandbox,not landed,125
+opennlp-sandbox,one commit (same content),82
+opennlp-sandbox,squashed (title),411
+openwebbeans-peeco,merged,1
+openwebbeans-peeco,not landed,2
+openwhisk-runtime-java,merged,1
+openwhisk-runtime-java,not landed,21
+openwhisk-runtime-java,squashed (title),115
+ozone,merged,70
+ozone,not landed,1881
+ozone,one commit (same content),274
+ozone,squashed (title),9838
+parquet-java,merged,9
+parquet-java,not landed,678
+parquet-java,one commit (same content),318
+parquet-java,squashed (title),1146
+pekko-platform-guide,not landed,42
+pekko-platform-guide,squashed (title),63
+pekko-quickstart-java.g8,not landed,15
+pekko-quickstart-java.g8,squashed (title),71
+phoenix-adapters,not landed,3
+phoenix-adapters,one commit (same content),1
+phoenix-adapters,squashed (title),14
+qpid-jms,merged,10
+qpid-jms,not landed,48
+qpid-jms,one commit (same content),18
+qpid-jms,squashed (title),1
+ratis,merged,5
+ratis,not landed,315
+ratis,one commit (same content),71
+ratis,squashed (title),1341
+rocketmq,merged,354
+rocketmq,not landed,2422
+rocketmq,one commit (same content),591
+rocketmq,squashed (title),2259
+rocketmq-a2a,merged,11
+rocketmq-a2a,not landed,13
+rocketmq-a2a,one commit (same content),1
+rocketmq-a2a,squashed (title),14
+rocketmq-clients,merged,11
+rocketmq-clients,not landed,285
+rocketmq-clients,one commit (same content),47
+rocketmq-clients,squashed (title),597
+rocketmq-connect,merged,10
+rocketmq-connect,not landed,47
+rocketmq-connect,one commit (same content),21
+rocketmq-connect,squashed (title),222
+rocketmq-dashboard,merged,5
+rocketmq-dashboard,not landed,3721
+rocketmq-dashboard,one commit (same content),22
+rocketmq-dashboard,squashed (title),1289
+rocketmq-e2e,not landed,21
+rocketmq-e2e,one commit (same content),3
+rocketmq-e2e,squashed (title),27
+rocketmq-eventbridge,merged,4
+rocketmq-eventbridge,not landed,68
+rocketmq-eventbridge,one commit (same content),34
+rocketmq-eventbridge,squashed (title),45
+rocketmq-ons,merged,7
+rocketmq-ons,not landed,16
+rya,merged,37
+rya,not landed,149
+rya,one commit (same content),151
+rya,squashed (title),2
+seatunnel-datasource-sdk,not landed,1
+seatunnel-datasource-sdk,squashed (title),5
+sedona,merged,98
+sedona,not landed,347
+sedona,one commit (same content),12
+sedona,squashed (title),2074
+servicecomb-samples,not landed,51
+servicecomb-samples,one commit (same content),19
+servicecomb-samples,squashed (title),46
+shardingsphere-elasticjob,merged,153
+shardingsphere-elasticjob,not landed,248
+shardingsphere-elasticjob,one commit (same content),12
+shardingsphere-elasticjob,squashed (title),837
+shenyu,merged,16
+shenyu,not landed,913
+shenyu,one commit (same content),59
+shenyu,squashed (title),4324
+shenyu-client-java,not landed,7
+shenyu-client-java,one commit (same content),1
+shenyu-client-java,squashed (title),11
+skywalking,merged,461
+skywalking,not landed,716
+skywalking,one commit (same content),36
+skywalking,squashed (title),4708
+skywalking-banyandb-java-client,merged,4
+skywalking-banyandb-java-client,not landed,10
+skywalking-banyandb-java-client,squashed (title),93
+sling-adapter-annotations,merged,2
+sling-adapter-annotations,squashed (title),1
+sling-htl-maven-plugin,not landed,1
+sling-htl-maven-plugin,one commit (same content),2
+sling-htl-maven-plugin,squashed (title),2
+sling-maven-launchpad-plugin,not landed,3
+sling-org-apache-sling-auth-core,merged,2
+sling-org-apache-sling-auth-core,not landed,10
+sling-org-apache-sling-auth-core,one commit (same content),3
+sling-org-apache-sling-auth-core,squashed (title),15
+sling-org-apache-sling-auth-saml2,merged,2
+sling-org-apache-sling-auth-saml2,not landed,4
+sling-org-apache-sling-auth-saml2,one commit (same content),1
+sling-org-apache-sling-bnd-models,not landed,2
+sling-org-apache-sling-bnd-models,one commit (same content),1
+sling-org-apache-sling-caconfig-api,merged,1
+sling-org-apache-sling-caconfig-api,not landed,3
+sling-org-apache-sling-caconfig-api,one commit (same content),2
+sling-org-apache-sling-caconfig-api,squashed (title),1
+sling-org-apache-sling-commons-crypto,merged,1
+sling-org-apache-sling-commons-crypto,not landed,4
+sling-org-apache-sling-commons-crypto,one commit (same content),6
+sling-org-apache-sling-commons-crypto,squashed (title),4
+sling-org-apache-sling-commons-html,merged,4
+sling-org-apache-sling-commons-html,not landed,1
+sling-org-apache-sling-commons-johnzon,one commit (same content),1
+sling-org-apache-sling-commons-johnzon,squashed (title),2
+sling-org-apache-sling-commons-logservice,not landed,1
+sling-org-apache-sling-commons-logservice,squashed (title),1
+sling-org-apache-sling-commons-metrics,not landed,1
+sling-org-apache-sling-commons-metrics,one commit (same content),1
+sling-org-apache-sling-commons-metrics,squashed (title),10
+sling-org-apache-sling-commons-scheduler,merged,3
+sling-org-apache-sling-commons-scheduler,not landed,2
+sling-org-apache-sling-commons-scheduler,one commit (same content),3
+sling-org-apache-sling-commons-scheduler,squashed (title),2
+sling-org-apache-sling-contentparser-api,not landed,2
+sling-org-apache-sling-discovery-oak,merged,2
+sling-org-apache-sling-discovery-oak,not landed,4
+sling-org-apache-sling-discovery-oak,one commit (same content),5
+sling-org-apache-sling-discovery-oak,squashed (title),10
+sling-org-apache-sling-distribution-it,not landed,2
+sling-org-apache-sling-extensions-slf4j-mdc,squashed (title),1
+sling-org-apache-sling-feature,merged,16
+sling-org-apache-sling-feature,not landed,7
+sling-org-apache-sling-feature,one commit (same content),4
+sling-org-apache-sling-feature,squashed (title),11
+sling-org-apache-sling-feature-apiregions,merged,15
+sling-org-apache-sling-feature-apiregions,not landed,1
+sling-org-apache-sling-feature-apiregions,squashed (title),1
+sling-org-apache-sling-feature-extension-apiregions,merged,13
+sling-org-apache-sling-feature-extension-apiregions,not landed,7
+sling-org-apache-sling-feature-extension-apiregions,one commit (same content),1
+sling-org-apache-sling-feature-extension-apiregions,squashed (title),5
+sling-org-apache-sling-feature-modelconverter,merged,5
+sling-org-apache-sling-installer-factory-deploymentpackage,merged,1
+sling-org-apache-sling-installer-factory-deploymentpackage,squashed (title),1
+sling-org-apache-sling-jcr-base,merged,9
+sling-org-apache-sling-jcr-base,not landed,7
+sling-org-apache-sling-jcr-base,squashed (title),5
+sling-org-apache-sling-jcr-davex,merged,3
+sling-org-apache-sling-jcr-davex,not landed,3
+sling-org-apache-sling-jcr-davex,one commit (same content),1
+sling-org-apache-sling-jcr-davex,squashed (title),2
+sling-org-apache-sling-jcr-oak-server,merged,3
+sling-org-apache-sling-jcr-oak-server,not landed,8
+sling-org-apache-sling-jcr-oak-server,one commit (same content),2
+sling-org-apache-sling-jcr-oak-server,squashed (title),7
+sling-org-apache-sling-jcr-presence,not landed,2
+sling-org-apache-sling-jcr-registration,not landed,3
+sling-org-apache-sling-jcr-registration,one commit (same content),1
+sling-org-apache-sling-jcr-registration,squashed (title),2
+sling-org-apache-sling-jobs,one commit (same content),1
+sling-org-apache-sling-jobs,squashed (title),1
+sling-org-apache-sling-junit-core,merged,6
+sling-org-apache-sling-junit-core,not landed,18
+sling-org-apache-sling-junit-core,one commit (same content),1
+sling-org-apache-sling-junit-core,squashed (title),10
+sling-org-apache-sling-junit-performance,not landed,1
+sling-org-apache-sling-junit-remote,not landed,2
+sling-org-apache-sling-junit-remote,squashed (title),1
+sling-org-apache-sling-models-api,merged,1
+sling-org-apache-sling-models-api,not landed,3
+sling-org-apache-sling-models-api,one commit (same content),3
+sling-org-apache-sling-models-api,squashed (title),11
+sling-org-apache-sling-models-caconfig,not landed,1
+sling-org-apache-sling-models-caconfig,one commit (same content),2
+sling-org-apache-sling-models-caconfig,squashed (title),4
+sling-org-apache-sling-paxexam-util,not landed,1
+sling-org-apache-sling-pipes,merged,10
+sling-org-apache-sling-pipes,not landed,8
+sling-org-apache-sling-pipes,one commit (same content),1
+sling-org-apache-sling-pipes,squashed (title),8
+sling-org-apache-sling-providertype-bnd-plugin,one commit (same content),1
+sling-org-apache-sling-resourceaccesssecurity,merged,1
+sling-org-apache-sling-resourceaccesssecurity,not landed,1
+sling-org-apache-sling-resourceaccesssecurity,squashed (title),5
+sling-org-apache-sling-scripting-sightly-testing,not landed,3
+sling-org-apache-sling-scripting-sightly-testing,one commit (same content),5
+sling-org-apache-sling-scripting-sightly-testing,squashed (title),4
+sling-org-apache-sling-servlets-annotations,merged,2
+sling-org-apache-sling-servlets-annotations,not landed,2
+sling-org-apache-sling-servlets-annotations,one commit (same content),1
+sling-org-apache-sling-servlets-annotations,squashed (title),1
+sling-org-apache-sling-servlets-get,merged,2
+sling-org-apache-sling-servlets-get,not landed,8
+sling-org-apache-sling-servlets-get,one commit (same content),2
+sling-org-apache-sling-servlets-get,squashed (title),14
+sling-org-apache-sling-starter-content,merged,1
+sling-org-apache-sling-starter-content,not landed,2
+sling-org-apache-sling-starter-content,one commit (same content),3
+sling-org-apache-sling-starter-content,squashed (title),10
+sling-org-apache-sling-testing-paxexam,not landed,2
+sling-org-apache-sling-testing-paxexam,one commit (same content),1
+sling-org-apache-sling-testing-resourceresolver-mock,merged,1
+sling-org-apache-sling-testing-resourceresolver-mock,not landed,6
+sling-org-apache-sling-testing-resourceresolver-mock,one commit (same content),9
+sling-org-apache-sling-testing-resourceresolver-mock,squashed (title),8
+sling-org-apache-sling-testing-serversetup,not landed,1
+sling-org-apache-sling-tooling-support-install,not landed,3
+sling-org-apache-sling-tooling-support-install,squashed (title),3
+sling-org-apache-sling-tooling-support-source,not landed,1
+sling-org-apache-sling-tooling-support-source,squashed (title),2
+sling-org-apache-sling-validation-core,merged,1
+sling-org-apache-sling-validation-core,not landed,5
+sling-org-apache-sling-validation-core,squashed (title),1
+sling-slingfeature-maven-plugin,merged,46
+sling-slingfeature-maven-plugin,not landed,14
+sling-slingfeature-maven-plugin,one commit (same content),11
+sling-slingfeature-maven-plugin,squashed (title),31
+sling-starter-comparator,not landed,3
+sling-starter-comparator,one commit (same content),3
+sling-starter-comparator,squashed (title),3
+sourcelume-tooling,merged,15
+sourcelume-tooling,not landed,1
+spark-kubernetes-operator,not landed,77
+spark-kubernetes-operator,one commit (same content),920
+struts-archetypes,merged,19
+struts-archetypes,not landed,2
+systemds,merged,112
+systemds,not landed,1123
+systemds,one commit (same content),1244
+systemds,squashed (title),168
+tez,merged,1
+tez,not landed,192
+tez,one commit (same content),309
+tez,squashed (title),48
+tika,merged,1195
+tika,not landed,583
+tika,one commit (same content),41
+tika,squashed (title),1935
+tomcat-maven-plugin,merged,32
+tomcat-maven-plugin,not landed,60
+tomcat-maven-plugin,one commit (same content),6
+tomcat-maven-plugin,squashed (title),46
+tomee-jakartaee-api,merged,2
+tomee-jakartaee-api,not landed,2
+tomee-jakartaee-api,one commit (same content),3
+tomee-jakartaee-api,squashed (title),1
+tsfile,not landed,312
+tsfile,one commit (same content),79
+tsfile,squashed (title),712
+turbine-fulcrum-parser,not landed,2
+turbine-fulcrum-testcontainer,not landed,1
+uima-async-scaleout,merged,7
+uima-async-scaleout,not landed,7
+uniffle,merged,6
+uniffle,not landed,255
+uniffle,one commit (same content),19
+uniffle,squashed (title),1406
+velocity-tools,merged,11
+velocity-tools,not landed,14
+velocity-tools,one commit (same content),6
+ws-wss4j,not landed,145
+ws-wss4j,one commit (same content),3
+ws-wss4j,squashed (title),641
+xmlgraphics-commons,merged,5
+xmlgraphics-commons,not landed,20
+xmlgraphics-commons,one commit (same content),3
+xmlgraphics-commons,squashed (title),8
+zeppelin,merged,25
+zeppelin,not landed,1611
+zeppelin,one commit (same content),3663
+zeppelin,squashed (title),363
+zookeeper,merged,11
+zookeeper,not landed,1340
+zookeeper,one commit (same content),1072
+zookeeper,squashed (title),111
