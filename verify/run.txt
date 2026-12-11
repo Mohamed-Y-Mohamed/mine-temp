@@ -1,5 +1,5 @@
-list=result-250
-run_id=48638573353
-per_repo=0
-compare=result-30
-compare_run_id=48638012214
+list=result-500
+run_id=48818607939
+per_repo=20
+compare=result-250
+compare_run_id=48638573353
