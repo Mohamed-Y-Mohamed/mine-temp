@@ -1,4 +1,5 @@
 # Mine every repo in a list on GitHub's free runners: one machine per repo, up to 20 at once.
+# A run takes up to 512 repos (two groups of 256, GitHub's limit per group).
 #
 # Start a run either way:
 #   - push a list file into the run/ folder (e.g. run/result-30.txt); every list changed in that push runs, or
@@ -27,7 +28,9 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      repos: ${{ steps.read.outputs.repos }}
+      repos_a: ${{ steps.read.outputs.repos_a }}
+      repos_b: ${{ steps.read.outputs.repos_b }}
+      has_b: ${{ steps.read.outputs.has_b }}
       lists: ${{ steps.read.outputs.lists }}
     steps:
       - uses: actions/checkout@v4
@@ -67,10 +70,12 @@ jobs:
               print(f"{path}: {len(seen)} repos")
           if not repos:
               raise SystemExit("No repos to mine")
-          if len(repos) > 256:
-              raise SystemExit(f"{len(repos)} repos in one run: GitHub allows 256, push the lists separately")
+          if len(repos) > 512:
+              raise SystemExit(f"{len(repos)} repos in one run: at most 512 (two groups of 256), push the lists separately")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write("repos=" + json.dumps(repos) + "\n")
+              f.write("repos_a=" + json.dumps(repos[:256]) + "\n")
+              f.write("repos_b=" + json.dumps(repos[256:]) + "\n")
+              f.write("has_b=" + ("true" if len(repos) > 256 else "false") + "\n")
               f.write("lists=" + json.dumps(sorted({r["list"] for r in repos})) + "\n")
           EOF
 
@@ -82,7 +87,52 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        repo: ${{ fromJSON(needs.plan.outputs.repos) }}
+        repo: ${{ fromJSON(needs.plan.outputs.repos_a) }}
+    name: ${{ matrix.repo.list }} / ${{ matrix.repo.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pin to the snapshot
+        env:
+          URL: ${{ matrix.repo.url }}
+          PIN: ${{ matrix.repo.pin }}
+        run: |
+          if [ -z "$PIN" ]; then
+            git clone --quiet --filter=tree:0 --no-checkout "$URL" pinrepo
+            PIN=$(git -C pinrepo rev-list -1 --first-parent --before="$SNAPSHOT" HEAD)
+            rm -rf pinrepo
+          fi
+          echo "$URL $PIN" > one.txt
+          echo "pinned: $(cat one.txt)"
+      - name: Mine ${{ matrix.repo.name }}
+        env:
+          NAME: ${{ matrix.repo.name }}
+        run: |
+          python mine.py one.txt --jobs 1
+          mkdir -p "results/$NAME"
+          cp results/run_log.csv "results/$NAME/run_log.csv"
+          tail -1 results/run_log.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.repo.list }}-${{ matrix.repo.name }}
+          path: results/${{ matrix.repo.name }}
+          if-no-files-found: warn
+          retention-days: 3
+
+  mine_b:
+    needs: plan
+    if: needs.plan.outputs.has_b == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        repo: ${{ fromJSON(needs.plan.outputs.repos_b) }}
     name: ${{ matrix.repo.list }} / ${{ matrix.repo.name }}
     steps:
       - uses: actions/checkout@v4
@@ -119,7 +169,7 @@ jobs:
           retention-days: 3
 
   collect:
-    needs: [plan, mine]
+    needs: [plan, mine, mine_b]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     strategy:
@@ -128,7 +178,17 @@ jobs:
         list: ${{ fromJSON(needs.plan.outputs.lists) }}
     name: collect ${{ matrix.list }}
     steps:
-      - uses: actions/download-artifact@v4
+      - id: dl1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: part-${{ matrix.list }}-*
+          path: parts
+      - name: Wait before retrying (GitHub rate limit)
+        if: steps.dl1.outcome == 'failure'
+        run: sleep 120
+      - if: steps.dl1.outcome == 'failure'
+        uses: actions/download-artifact@v4
         with:
           pattern: part-${{ matrix.list }}-*
           path: parts

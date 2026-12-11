@@ -17,7 +17,9 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      names: ${{ steps.read.outputs.names }}
+      names_a: ${{ steps.read.outputs.names_a }}
+      names_b: ${{ steps.read.outputs.names_b }}
+      has_b: ${{ steps.read.outputs.has_b }}
       list: ${{ steps.read.outputs.list }}
       run_id: ${{ steps.read.outputs.run_id }}
       per_repo: ${{ steps.read.outputs.per_repo }}
@@ -38,7 +40,9 @@ jobs:
                   if name not in names:
                       names.append(name)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write("names=" + json.dumps(names) + "\n")
+              f.write("names_a=" + json.dumps(names[:256]) + "\n")
+              f.write("names_b=" + json.dumps(names[256:]) + "\n")
+              f.write("has_b=" + ("true" if len(names) > 256 else "false") + "\n")
               for k in ("list", "run_id", "per_repo", "compare", "compare_run_id"):
                   f.write(f"{k}={cfg.get(k, '')}\n")
           print(len(names), "repos")
@@ -53,8 +57,50 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        name: ${{ fromJSON(needs.plan.outputs.names) }}
+        name: ${{ fromJSON(needs.plan.outputs.names_a) }}
     name: check ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: part-${{ needs.plan.outputs.list }}-${{ matrix.name }}
+          path: report
+          run-id: ${{ needs.plan.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl
+      - name: Clone and check
+        env:
+          NAME: ${{ matrix.name }}
+          LIST: ${{ needs.plan.outputs.list }}
+          PER_REPO: ${{ needs.plan.outputs.per_repo }}
+        run: |
+          URL=$(grep -E "/$NAME(\.git)?/?(\s|$)" "run/$LIST.txt" | head -1 | awk '{print $1}')
+          mkdir -p out
+          if [ ! -f report/report.xlsx ]; then echo "repo,repo_pairs_total" > "out/$NAME.csv"; echo "$NAME,no report" >> "out/$NAME.csv"; exit 0; fi
+          NPAIRS=$(python3 -c "import openpyxl; print(openpyxl.load_workbook('report/report.xlsx', read_only=True)['pairs'].max_row - 1)")
+          if [ "$NPAIRS" = "0" ]; then echo "repo,repo_pairs_total" > "out/$NAME.csv"; echo "$NAME,0" >> "out/$NAME.csv"; exit 0; fi
+          git clone --quiet --no-checkout "$URL" "$NAME"
+          if python3 -c "import openpyxl,sys; ws=openpyxl.load_workbook('report/report.xlsx', read_only=True)['pairs']; h=next(ws.iter_rows(values_only=True)); i=h.index('history_source'); sys.exit(0 if any(r[i]=='pr' for r in ws.iter_rows(min_row=2, values_only=True)) else 1)"; then
+            git -C "$NAME" fetch --quiet origin '+refs/pull/*/head:refs/pull/*/head' || true
+          fi
+          python3 verify/check_repo.py "$NAME" report/report.xlsx "out/$NAME.csv" "$PER_REPO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ matrix.name }}
+          path: out
+          retention-days: 3
+
+  check_b:
+    needs: plan
+    if: needs.plan.outputs.per_repo != '0' && needs.plan.outputs.has_b == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.names_b) }}
+    name: check-b ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -130,12 +176,22 @@ jobs:
           PY
 
   collect:
-    needs: [plan, check]
+    needs: [plan, check, check_b]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.per_repo != '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - id: dl1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: check-*
+          path: parts
+          merge-multiple: true
+      - if: steps.dl1.outcome == 'failure'
+        run: sleep 120
+      - if: steps.dl1.outcome == 'failure'
+        uses: actions/download-artifact@v4
         with:
           pattern: check-*
           path: parts
