@@ -1,5 +1,5 @@
-list=result-500
-run_id=48818607939
-per_repo=20
-collect_from=48823352259
-# retry 1797006848
+list=result-250
+run_id=48638573353
+per_repo=0
+compare=result-50
+compare_run_id=48817970962
