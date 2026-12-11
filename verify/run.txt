@@ -1,5 +1,4 @@
 list=result-500
 run_id=48818607939
 per_repo=20
-compare=result-250
-compare_run_id=48638573353
+collect_from=48823352259

@@ -1,0 +1,332 @@
+{
+ "30": {
+  "repos": 30,
+  "with_pairs": 22,
+  "pairs": 1843,
+  "order": {
+   "same_commit": 879,
+   "test_after": 900,
+   "test_before": 63,
+   "concurrent": 1
+  },
+  "rung": {
+   "0": 1217,
+   "1": 548,
+   "2": 78
+  },
+  "trusted": 626,
+  "trusted_order": {
+   "test_after": 621,
+   "test_before": 5
+  },
+  "trusted_test_first": 5,
+  "repos_with_tf": 4,
+  "bulk": 267,
+  "same_commit_bulk": 103,
+  "from_pr": 508,
+  "later_prod_changes": 9027,
+  "later_with_test": 2136,
+  "by_size": {
+   "Q1": {
+    "repos": 8,
+    "with_pairs": 4,
+    "pairs": 8,
+    "same": 6,
+    "after": 2,
+    "before": 0,
+    "trusted_tf": 0
+   },
+   "Q2": {
+    "repos": 7,
+    "with_pairs": 4,
+    "pairs": 57,
+    "same": 43,
+    "after": 13,
+    "before": 1,
+    "trusted_tf": 0
+   },
+   "Q3": {
+    "repos": 7,
+    "with_pairs": 7,
+    "pairs": 432,
+    "same": 254,
+    "after": 164,
+    "before": 14,
+    "trusted_tf": 3
+   },
+   "Q4": {
+    "repos": 8,
+    "with_pairs": 7,
+    "pairs": 1346,
+    "same": 576,
+    "after": 721,
+    "before": 48,
+    "trusted_tf": 2
+   }
+  }
+ },
+ "50": {
+  "repos": 50,
+  "with_pairs": 39,
+  "pairs": 3424,
+  "order": {
+   "same_commit": 1677,
+   "test_after": 1636,
+   "test_before": 110,
+   "concurrent": 1
+  },
+  "rung": {
+   "0": 2332,
+   "1": 927,
+   "2": 165
+  },
+  "trusted": 1092,
+  "trusted_order": {
+   "test_after": 1082,
+   "test_before": 10
+  },
+  "trusted_test_first": 10,
+  "repos_with_tf": 7,
+  "bulk": 681,
+  "same_commit_bulk": 305,
+  "from_pr": 975,
+  "later_prod_changes": 15137,
+  "later_with_test": 3755,
+  "by_size": {
+   "Q1": {
+    "repos": 13,
+    "with_pairs": 8,
+    "pairs": 13,
+    "same": 8,
+    "after": 5,
+    "before": 0,
+    "trusted_tf": 0
+   },
+   "Q2": {
+    "repos": 13,
+    "with_pairs": 9,
+    "pairs": 136,
+    "same": 64,
+    "after": 71,
+    "before": 1,
+    "trusted_tf": 0
+   },
+   "Q3": {
+    "repos": 13,
+    "with_pairs": 12,
+    "pairs": 700,
+    "same": 393,
+    "after": 286,
+    "before": 21,
+    "trusted_tf": 5
+   },
+   "Q4": {
+    "repos": 11,
+    "with_pairs": 10,
+    "pairs": 2575,
+    "same": 1212,
+    "after": 1274,
+    "before": 88,
+    "trusted_tf": 5
+   }
+  }
+ },
+ "100": {
+  "repos": 100,
+  "with_pairs": 79,
+  "pairs": 10597,
+  "order": {
+   "same_commit": 5173,
+   "test_after": 5059,
+   "test_before": 303,
+   "concurrent": 62
+  },
+  "rung": {
+   "0": 7211,
+   "1": 2830,
+   "2": 556
+  },
+  "trusted": 3386,
+  "trusted_order": {
+   "test_after": 3368,
+   "test_before": 18
+  },
+  "trusted_test_first": 18,
+  "repos_with_tf": 11,
+  "bulk": 1946,
+  "same_commit_bulk": 829,
+  "from_pr": 3401,
+  "later_prod_changes": 59890,
+  "later_with_test": 14075,
+  "by_size": {
+   "Q1": {
+    "repos": 25,
+    "with_pairs": 15,
+    "pairs": 32,
+    "same": 25,
+    "after": 7,
+    "before": 0,
+    "trusted_tf": 0
+   },
+   "Q2": {
+    "repos": 26,
+    "with_pairs": 19,
+    "pairs": 243,
+    "same": 107,
+    "after": 135,
+    "before": 1,
+    "trusted_tf": 0
+   },
+   "Q3": {
+    "repos": 26,
+    "with_pairs": 23,
+    "pairs": 1251,
+    "same": 755,
+    "after": 469,
+    "before": 27,
+    "trusted_tf": 5
+   },
+   "Q4": {
+    "repos": 23,
+    "with_pairs": 22,
+    "pairs": 9071,
+    "same": 4286,
+    "after": 4448,
+    "before": 275,
+    "trusted_tf": 13
+   }
+  }
+ },
+ "250": {
+  "repos": 250,
+  "with_pairs": 200,
+  "pairs": 24204,
+  "order": {
+   "test_after": 11964,
+   "test_before": 679,
+   "same_commit": 11497,
+   "concurrent": 64
+  },
+  "rung": {
+   "1": 7374,
+   "0": 15790,
+   "2": 1040
+  },
+  "trusted": 8414,
+  "trusted_order": {
+   "test_after": 8380,
+   "test_before": 34
+  },
+  "trusted_test_first": 34,
+  "repos_with_tf": 18,
+  "bulk": 3950,
+  "same_commit_bulk": 1916,
+  "from_pr": 6254,
+  "later_prod_changes": 158409,
+  "later_with_test": 30971,
+  "by_size": {
+   "Q1": {
+    "repos": 63,
+    "with_pairs": 36,
+    "pairs": 65,
+    "same": 48,
+    "after": 17,
+    "before": 0,
+    "trusted_tf": 0
+   },
+   "Q2": {
+    "repos": 65,
+    "with_pairs": 52,
+    "pairs": 488,
+    "same": 274,
+    "after": 208,
+    "before": 6,
+    "trusted_tf": 0
+   },
+   "Q3": {
+    "repos": 61,
+    "with_pairs": 53,
+    "pairs": 2780,
+    "same": 1789,
+    "after": 930,
+    "before": 61,
+    "trusted_tf": 7
+   },
+   "Q4": {
+    "repos": 61,
+    "with_pairs": 59,
+    "pairs": 20871,
+    "same": 9386,
+    "after": 10809,
+    "before": 612,
+    "trusted_tf": 27
+   }
+  }
+ },
+ "500": {
+  "repos": 500,
+  "with_pairs": 406,
+  "pairs": 50512,
+  "order": {
+   "same_commit": 25329,
+   "test_after": 23747,
+   "test_before": 1365,
+   "concurrent": 71
+  },
+  "rung": {
+   "0": 34716,
+   "1": 13793,
+   "2": 2003
+  },
+  "trusted": 15796,
+  "trusted_order": {
+   "test_after": 15737,
+   "test_before": 59
+  },
+  "trusted_test_first": 59,
+  "repos_with_tf": 36,
+  "bulk": 11521,
+  "same_commit_bulk": 6454,
+  "from_pr": 12171,
+  "later_prod_changes": 330768,
+  "later_with_test": 69451,
+  "by_size": {
+   "Q1": {
+    "repos": 126,
+    "with_pairs": 75,
+    "pairs": 189,
+    "same": 138,
+    "after": 51,
+    "before": 0,
+    "trusted_tf": 0
+   },
+   "Q2": {
+    "repos": 127,
+    "with_pairs": 103,
+    "pairs": 946,
+    "same": 586,
+    "after": 344,
+    "before": 16,
+    "trusted_tf": 0
+   },
+   "Q3": {
+    "repos": 124,
+    "with_pairs": 109,
+    "pairs": 5108,
+    "same": 3036,
+    "after": 1970,
+    "before": 101,
+    "trusted_tf": 15
+   },
+   "Q4": {
+    "repos": 123,
+    "with_pairs": 119,
+    "pairs": 44269,
+    "same": 21569,
+    "after": 21382,
+    "before": 1248,
+    "trusted_tf": 44
+   }
+  }
+ }
+}

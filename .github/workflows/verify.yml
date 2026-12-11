@@ -25,6 +25,7 @@ jobs:
       per_repo: ${{ steps.read.outputs.per_repo }}
       compare: ${{ steps.read.outputs.compare }}
       compare_run_id: ${{ steps.read.outputs.compare_run_id }}
+      collect_from: ${{ steps.read.outputs.collect_from }}
     steps:
       - uses: actions/checkout@v4
       - id: read
@@ -43,14 +44,14 @@ jobs:
               f.write("names_a=" + json.dumps(names[:256]) + "\n")
               f.write("names_b=" + json.dumps(names[256:]) + "\n")
               f.write("has_b=" + ("true" if len(names) > 256 else "false") + "\n")
-              for k in ("list", "run_id", "per_repo", "compare", "compare_run_id"):
+              for k in ("list", "run_id", "per_repo", "compare", "compare_run_id", "collect_from"):
                   f.write(f"{k}={cfg.get(k, '')}\n")
           print(len(names), "repos")
           PY
 
   check:
     needs: plan
-    if: needs.plan.outputs.per_repo != '0'
+    if: needs.plan.outputs.per_repo != '0' && needs.plan.outputs.collect_from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -92,7 +93,7 @@ jobs:
 
   check_b:
     needs: plan
-    if: needs.plan.outputs.per_repo != '0' && needs.plan.outputs.has_b == 'true'
+    if: needs.plan.outputs.per_repo != '0' && needs.plan.outputs.has_b == 'true' && needs.plan.outputs.collect_from == ''
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -188,6 +189,8 @@ jobs:
           pattern: check-*
           path: parts
           merge-multiple: true
+          run-id: ${{ needs.plan.outputs.collect_from || github.run_id }}
+          github-token: ${{ github.token }}
       - if: steps.dl1.outcome == 'failure'
         run: sleep 120
       - if: steps.dl1.outcome == 'failure'
@@ -196,6 +199,8 @@ jobs:
           pattern: check-*
           path: parts
           merge-multiple: true
+          run-id: ${{ needs.plan.outputs.collect_from || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Merge and commit
         env:
           LIST: ${{ needs.plan.outputs.list }}
@@ -221,4 +226,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "verify/$LIST"
-          git commit -m "Independent check of $LIST" && git push
+          git commit -m "Independent check of $LIST"
+          git pull --rebase origin main && git push
