@@ -182,15 +182,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download check results from an earlier run, slowly (GitHub rate limit)
+        if: needs.plan.outputs.collect_from != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ needs.plan.outputs.collect_from }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p parts
+          page=1
+          while :; do
+            curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/actions/runs/$RUN/artifacts?per_page=100&page=$page" > list.json
+            n=$(python3 -c "import json; print(len(json.load(open('list.json'))['artifacts']))")
+            [ "$n" = "0" ] && break
+            python3 -c "import json; [print(a['name'], a['archive_download_url']) for a in json.load(open('list.json'))['artifacts'] if a['name'].startswith('check-')]" >> todo.txt
+            page=$((page+1))
+          done
+          echo "$(wc -l < todo.txt) check artifacts"
+          while read -r name url; do
+            for try in 1 2 3 4 5; do
+              code=$(curl -s -L -o a.zip -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$url")
+              [ "$code" = "200" ] && break
+              echo "$name: HTTP $code, waiting"; sleep 60
+            done
+            unzip -oq a.zip -d parts
+            sleep 1
+          done < todo.txt
+          ls parts | wc -l
       - id: dl1
+        if: needs.plan.outputs.collect_from == ''
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
           pattern: check-*
           path: parts
           merge-multiple: true
-          run-id: ${{ needs.plan.outputs.collect_from || github.run_id }}
-          github-token: ${{ github.token }}
       - if: steps.dl1.outcome == 'failure'
         run: sleep 120
       - if: steps.dl1.outcome == 'failure'
@@ -199,8 +225,6 @@ jobs:
           pattern: check-*
           path: parts
           merge-multiple: true
-          run-id: ${{ needs.plan.outputs.collect_from || github.run_id }}
-          github-token: ${{ github.token }}
       - name: Merge and commit
         env:
           LIST: ${{ needs.plan.outputs.list }}
