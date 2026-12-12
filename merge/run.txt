@@ -1,2 +1,0 @@
-list=result-30
-run_id=48638012214
