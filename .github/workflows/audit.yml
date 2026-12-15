@@ -21,6 +21,7 @@ jobs:
       batches: ${{ steps.read.outputs.batches }}
       list: ${{ steps.read.outputs.list }}
       run_id: ${{ steps.read.outputs.run_id }}
+      script: ${{ steps.read.outputs.script }}
     steps:
       - uses: actions/checkout@v4
       - id: read
@@ -32,7 +33,7 @@ jobs:
           batches = list(range(min(50, n)))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("batches=" + json.dumps(batches) + "\n")
-              f.write(f"list={cfg['list']}\nrun_id={cfg['run_id']}\n")
+              f.write(f"list={cfg['list']}\nrun_id={cfg['run_id']}\nscript={cfg.get('script', 'audit_repo.py')}\n")
           print(n, "repos in", len(batches), "batches")
           PY
 
@@ -60,6 +61,7 @@ jobs:
           LIST: ${{ needs.plan.outputs.list }}
           BATCH: ${{ matrix.batch }}
           NB: ${{ strategy.job-total }}
+          SCRIPT: ${{ needs.plan.outputs.script }}
         run: |
           python3 - > mine.txt <<'PY'
           import os, re
@@ -70,6 +72,7 @@ jobs:
           PY
           cat > one.sh <<'SH'
           set -u
+          SCRIPT=${SCRIPT:-audit_repo.py}
           URL=$1; NAME=$2; OUT="out/$NAME"; mkdir -p "$OUT"
           if [ ! -f "reports/$NAME/report.xlsx" ]; then echo "$NAME,no report" > "$OUT/missing.txt"; exit 0; fi
           git clone --quiet --no-checkout --single-branch --no-tags "$URL" "w/$NAME" || { echo "$NAME,clone failed" > "$OUT/missing.txt"; exit 0; }
@@ -84,10 +87,11 @@ jobs:
           if [ -n "$REFS" ]; then
             git -C "w/$NAME" fetch --quiet origin $REFS || for r in $REFS; do git -C "w/$NAME" fetch --quiet origin "$r" || true; done
           fi
-          python3 audit/audit_repo.py "w/$NAME" "reports/$NAME/report.xlsx" "$OUT" || echo "$NAME,audit failed" > "$OUT/missing.txt"
+          python3 "audit/$SCRIPT" "w/$NAME" "reports/$NAME/report.xlsx" "$OUT" || echo "$NAME,audit failed" > "$OUT/missing.txt"
           rm -rf "w/$NAME"
           SH
           mkdir -p out w
+          export SCRIPT
           xargs -P 3 -L 1 bash one.sh < mine.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -119,11 +123,13 @@ jobs:
       - name: Join and commit
         env:
           LIST: ${{ needs.plan.outputs.list }}
+          SCRIPT: ${{ needs.plan.outputs.script }}
         run: |
           python3 - <<'PY'
           import csv, glob, gzip, os
           lst = os.environ["LIST"]; out = f"audit/{lst}"; os.makedirs(out, exist_ok=True)
-          for name, gz in (("tdd_signs.csv", False), ("counts.csv", False), ("not_pairs_audit.csv", True)):
+          names = sorted({os.path.basename(p) for p in glob.glob("parts/*/*.csv")})
+          for name, gz in ((n, n == "not_pairs_audit.csv") for n in names):
               files = sorted(glob.glob(f"parts/*/{name}"))
               target = f"{out}/{name}" + (".gz" if gz else "")
               with (gzip.open(target, "wt", newline="") if gz else open(target, "w", newline="")) as f:
@@ -134,7 +140,7 @@ jobs:
                               w = csv.DictWriter(f, list(row)); w.writeheader()
                           w.writerow(row)
               print(name, len(files), "repos")
-          with open(f"{out}/missing.txt", "w") as f:
+          with open(f"{out}/missing{'_' + os.environ['SCRIPT'][:-3] if os.environ['SCRIPT'] != 'audit_repo.py' else ''}.txt", "w") as f:
               for p in sorted(glob.glob("parts/*/missing.txt")):
                   f.write(open(p).read())
           PY
