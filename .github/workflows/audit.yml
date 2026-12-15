@@ -1,0 +1,145 @@
+# Two independent checks of a finished "Mine repos" run (audit/audit_repo.py, plain git, no tdd-miner code):
+#   1. signs of real TDD in every pair the tool calls test-first
+#   2. whether the tests and classes the tool left unpaired really have no partner
+# Start it by pushing audit/run.txt with:  list=result-500  run_id=<mining run id>
+# Results are committed to audit/<list>/.
+name: Audit results
+
+on:
+  push:
+    paths:
+      - "audit/run.txt"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.read.outputs.batches }}
+      list: ${{ steps.read.outputs.list }}
+      run_id: ${{ steps.read.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          python3 - <<'PY'
+          import json, os
+          cfg = dict(l.strip().split("=", 1) for l in open("audit/run.txt") if "=" in l)
+          n = sum(1 for l in open(f"run/{cfg['list']}.txt") if l.split("#", 1)[0].strip())
+          batches = list(range(min(50, n)))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("batches=" + json.dumps(batches) + "\n")
+              f.write(f"list={cfg['list']}\nrun_id={cfg['run_id']}\n")
+          print(n, "repos in", len(batches), "batches")
+          PY
+
+  audit:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        batch: ${{ fromJSON(needs.plan.outputs.batches) }}
+    name: audit batch ${{ matrix.batch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.list }}
+          path: reports
+          run-id: ${{ needs.plan.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl
+      - name: Audit this batch of repos
+        env:
+          LIST: ${{ needs.plan.outputs.list }}
+          BATCH: ${{ matrix.batch }}
+          NB: ${{ strategy.job-total }}
+        run: |
+          python3 - > mine.txt <<'PY'
+          import os, re
+          urls = [l.split("#", 1)[0].split()[0] for l in open(f"run/{os.environ['LIST']}.txt") if l.split("#", 1)[0].strip()]
+          for i, u in enumerate(urls):
+              if i % int(os.environ["NB"]) == int(os.environ["BATCH"]):
+                  print(u, re.sub(r"\.git$", "", u.rstrip("/").rsplit("/", 1)[-1]))
+          PY
+          cat > one.sh <<'SH'
+          set -u
+          URL=$1; NAME=$2; OUT="out/$NAME"; mkdir -p "$OUT"
+          if [ ! -f "reports/$NAME/report.xlsx" ]; then echo "$NAME,no report" > "$OUT/missing.txt"; exit 0; fi
+          git clone --quiet --no-checkout --single-branch --no-tags "$URL" "w/$NAME" || { echo "$NAME,clone failed" > "$OUT/missing.txt"; exit 0; }
+          python3 - "reports/$NAME/report.xlsx" > "w/$NAME.prs" <<'PY'
+          import sys, openpyxl
+          ws = openpyxl.load_workbook(sys.argv[1], read_only=True)["pairs"]
+          it = ws.iter_rows(values_only=True); h = next(it)
+          o, s, n = h.index("order"), h.index("history_source"), h.index("pr_number")
+          print("\n".join(sorted({str(r[n]) for r in it if r[o] == "test_before" and r[s] == "pr" and r[n]})))
+          PY
+          REFS=$(sed '/^$/d; s#.*#+refs/pull/&/head:refs/pull/&/head#' "w/$NAME.prs")
+          if [ -n "$REFS" ]; then
+            git -C "w/$NAME" fetch --quiet origin $REFS || for r in $REFS; do git -C "w/$NAME" fetch --quiet origin "$r" || true; done
+          fi
+          python3 audit/audit_repo.py "w/$NAME" "reports/$NAME/report.xlsx" "$OUT" || echo "$NAME,audit failed" > "$OUT/missing.txt"
+          rm -rf "w/$NAME"
+          SH
+          mkdir -p out w
+          xargs -P 3 -L 1 bash one.sh < mine.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-${{ matrix.batch }}
+          path: out
+          retention-days: 5
+
+  collect:
+    needs: [plan, audit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: dl1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: audit-*
+          path: parts
+          merge-multiple: true
+      - if: steps.dl1.outcome == 'failure'
+        run: sleep 120
+      - if: steps.dl1.outcome == 'failure'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: audit-*
+          path: parts
+          merge-multiple: true
+      - name: Join and commit
+        env:
+          LIST: ${{ needs.plan.outputs.list }}
+        run: |
+          python3 - <<'PY'
+          import csv, glob, gzip, os
+          lst = os.environ["LIST"]; out = f"audit/{lst}"; os.makedirs(out, exist_ok=True)
+          for name, gz in (("tdd_signs.csv", False), ("counts.csv", False), ("not_pairs_audit.csv", True)):
+              files = sorted(glob.glob(f"parts/*/{name}"))
+              target = f"{out}/{name}" + (".gz" if gz else "")
+              with (gzip.open(target, "wt", newline="") if gz else open(target, "w", newline="")) as f:
+                  w = None
+                  for p in files:
+                      for row in csv.DictReader(open(p, newline="")):
+                          if w is None:
+                              w = csv.DictWriter(f, list(row)); w.writeheader()
+                          w.writerow(row)
+              print(name, len(files), "repos")
+          with open(f"{out}/missing.txt", "w") as f:
+              for p in sorted(glob.glob("parts/*/missing.txt")):
+                  f.write(open(p).read())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "audit/$LIST"
+          git commit -m "Audit of $LIST" || exit 0
+          git pull --rebase origin main && git push
