@@ -3,7 +3,7 @@ import re
 from dataclasses import dataclass, field
 
 JVM = (".java", ".scala", ".kt", ".groovy")
-TEST_NAME = re.compile(r"^(?:Test(?P<pre>[A-Z]\w*)|(?P<suf>[A-Z]\w*?)(?:Tests?|TestCase|ITCase|IT|Suite))$")
+TEST_NAME = re.compile(r"^(?:Test(?P<pre>[A-Z]\w*)|(?P<suf>[A-Z]\w*?)(?:Tests?|TestCase|IT|Suite))$")
 SRC_SET = re.compile(r"(?:^|/)src/(?P<set>[^/]+)/(?:java|scala|kotlin|groovy)/")
 NOISE = re.compile(r'"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*[\s\S]*?\*/|//[^\n]*')
 TEST_MARKER = re.compile(r"@(?:Test|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b"
@@ -12,8 +12,6 @@ ASSERTION = re.compile(r"\b(?:assert\w*|verify|fail)\s*\(|\bassert\s+[^\s(=]")
 PACKAGE = re.compile(r"^\s*package\s+([\w.]+)", re.M)
 IMPORT = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+?)(?:\.([*_])|\.\{([^}]*)\})?\s*;?\s*$", re.M)
 IDENT = re.compile(r"\b[A-Za-z_]\w*\b")
-EXTENDS = re.compile(r"\b(?:class|object)\s+\w+(?:\s*<[^{]*?>)?\s+extends\s+(?:[\w.]+\.)?([A-Z]\w*)")
-JUNIT3_BASES = {"TestCase", "GroovyTestCase"}
 
 
 @dataclass
@@ -57,16 +55,12 @@ def parse(path, text):
     return src, code
 
 
-def own_tests(code):
-    return bool(TEST_MARKER.search(code) or ASSERTION.search(code))
-
-
-def is_test(src, code, inherited=False):
+def is_test(src, code):
     if src.src_set == "main" or not src.target:
         return False
     if re.search(rf"\babstract\s+class\s+{re.escape(src.name)}\b", code):
         return False
-    return own_tests(code) or inherited
+    return bool(TEST_MARKER.search(code) or ASSERTION.search(code))
 
 
 def is_production(src):
@@ -75,10 +69,10 @@ def is_production(src):
     return not ({"test", "tests"} & set(src.path.lower().split("/")[:-1]))
 
 
-def rejection(src, code, inherited=False):
+def rejection(src, code):
     """Why a test-looking file is not counted as a test, or None if it is not test-looking."""
     named = bool(src.target)
-    has_tests = own_tests(code) or inherited
+    has_tests = bool(TEST_MARKER.search(code) or ASSERTION.search(code))
     if src.src_set == "main":
         return "named like a test but in src/main, so production code" if named and has_tests else None
     if named and re.search(rf"\babstract\s+class\s+{re.escape(src.name)}\b", code):
@@ -93,31 +87,14 @@ def rejection(src, code, inherited=False):
 def classify(files, other_paths=()):
     """Split {path: text} into tests and production code, and list test-looking files that were rejected."""
     tests, prods, rejected = [], [], []
-    parsed = [(path, *parse(path, text)) for path, text in files.items()]
-    # A test can get its test methods from a parent class (FooTest extends AbstractFooTest).
-    # Parents are looked up by name among non-production files.
-    has_own, parent = {}, {}
-    for path, src, code in parsed:
-        if not is_production(src) or src.src_set == "test":
-            has_own[src.name] = has_own.get(src.name, False) or own_tests(code)
-            m = EXTENDS.search(code)
-            if m:
-                parent.setdefault(src.name, m.group(1))
-
-    def inherits(name, depth=0):
-        base = parent.get(name)
-        if not base or depth > 4 or base == name:
-            return False
-        return base in JUNIT3_BASES or has_own.get(base, False) or inherits(base, depth + 1)
-
-    for path, src, code in parsed:
-        inherited = bool(src.target) and not own_tests(code) and inherits(src.name)
-        if is_test(src, code, inherited):
+    for path, text in files.items():
+        src, code = parse(path, text)
+        if is_test(src, code):
             tests.append(src)
             continue
         if is_production(src):
             prods.append(src)
-        reason = rejection(src, code, inherited)
+        reason = rejection(src, code)
         if reason:
             rejected.append((path, reason))
     for path in other_paths:

@@ -4,16 +4,16 @@ from collections import Counter
 from datetime import datetime, timezone
 
 from .detect import SRC_SET, parse
+from .prs import pr_number
 
 BULK_FILES = 200            # more than this in an add commit = bulk
 RESTRUCTURE_FILES = 50      # an add commit this big, made mostly of new or moved files,
 RESTRUCTURE_SHARE = 0.8     # is an import or a restructure, not a development step
 COCHANGE_MAX_FILES = 20     # bigger commits are reformatting or refactoring, not maintenance
-MOVE_WORDS = re.compile(r"\b(?:mov(?:e|ed|es|ing)|migrat\w*|port(?:s|ed|ing)?)\b", re.I)
+MOVE_WORDS = re.compile(r"\b(?:mov(?:e|ed|es|ing)|migrat\w*|port(?:s|ed|ing)?)\b", re.IGNORECASE)
 JIRA_KEY = re.compile(r"\b([A-Z][A-Z0-9]+)-\d+\b")
 NOT_ISSUE_KEYS = {"SHA", "UTF", "ISO", "RFC", "TODO", "FIXME", "XXX", "CVE", "JDK", "JSR", "JEP", "HTTP", "TLS", "FINISHED"}
 OWN_KEY_SHARE = 0.1         # a project's own JIRA keys: at least this share of the most used key's mentions
-PR_TITLE = re.compile(r"\(#(\d+)\)\s*$")
 
 
 def order(git, test_sha, prod_sha):
@@ -69,9 +69,12 @@ def unit_of_work(test_msg, prod_msg, pr=None, keys=None):
     issues = lambda msg: {m.group() for m in JIRA_KEY.finditer(msg) if keys is None or m.group(1) in keys}
     shared = issues(test_msg) & issues(prod_msg)
     if shared:
-        return sorted(shared)[0]
-    t, p = PR_TITLE.search(test_msg.split("\n")[0]), PR_TITLE.search(prod_msg.split("\n")[0])
-    return f"PR#{t.group(1)}" if t and p and t.group(1) == p.group(1) else ""
+        return min(shared)
+    # both commits name the same number: PR#n if either title does (a PR), else GH#n (an issue or a PR)
+    (t, t_where), (p, p_where) = pr_number(test_msg), pr_number(prod_msg)
+    if t is None or t != p:
+        return ""
+    return f"PR#{t}" if "title" in (t_where, p_where) else f"GH#{t}"
 
 
 class CommitInfo:
