@@ -25,9 +25,11 @@ Lists included:
 
 Optional: `--out DIR` (results folder), `--jobs N` (repos at once, default 2), `--csv` (also write each tab as CSV).
 
+Speed: each cloned repo gets a git commit-graph (much faster ancestry checks), and the CPU cores are shared between the repos running at once, so one big repo alone (e.g. `--jobs 1`) uses every core. A repo with tens of thousands of PRs (doris: 60,936) takes about 45 minutes on 4 cores. Each PR's commits are read once, so a PR with thousands of commits no longer slows every pair in it (hertzbeat: 48 minutes down to 1).
+
 ## Output: one report.xlsx per repo
 
-The first four tabs have the columns of the expected files in `test/expected/`, plus `test_created` and `prod_created` in `pairs` (UTC date and time of each add commit, next to its hash). For repos built by `test/BuildGitTestRepos.py`, commits show as case tags (`P01a`); real repos show commit hashes.
+The first four tabs have the columns of the expected files in `test/expected/`, plus `test_created` and `prod_created` in `pairs` (UTC date and time of each add commit, next to its hash). For repos built by `test/BuildGitTestRepos.py`, commits show as case tags (`P01a`); real repos show commit hashes. For repos on GitHub (from the URL in the list, or a local clone's `origin`), commit and PR cells are links: a commit on main opens `…/commit/<hash>`, a commit found inside a PR opens `…/pull/<n>/commits/<hash>`, and a PR number opens the PR. With `--csv`, each linked column gets a `<column>_url` column instead.
 
 - `pairs`: order, link level, rung, add commits and when they were made, commit sizes, flags
 - `not_pairs`: rejected tests, tests with no class, classes with no test, each with a reason
@@ -36,7 +38,7 @@ The first four tabs have the columns of the expected files in `test/expected/`, 
 - `pair_extras`: per pair
   - `name_seen_before`: a file with this name existed before and could not be followed (a likely move Git missed)
   - `followed_by_name`: an add was joined to an earlier same-named file with mostly the same code (a move or copy Git missed)
-  - `test_for_class_at_birth`: when first added, the test was named after the class or named it in code
+  - `test_for_class_at_birth`: when first added, the test was named after the class (by the name the class had when it was added) or named it in code
   - `class_existed_at_test_birth`: for test-first pairs, the class was already declared in production code (nested, or in another file) when the test was added
   - `restructure_commit`: an add commit of 50+ files, 80%+ of them new or moved in (for information; does not change the rung)
   - `gap_band`: same commit, 1 day, 30 days, 1 year, over 1 year
@@ -55,6 +57,7 @@ The first four tabs have the columns of the expected files in `test/expected/`, 
 - Tests: `.java .scala .kt .groovy` outside `src/main`, named like `FooTest`/`TestFoo`/`FooIT`/`FooSuite`, not abstract, with a test annotation, assertion, or a Spock/ScalaTest base class.
 - JIRA keys count only for the project's own keys (the ones its messages use most), so `TODO-4` or `SHA-256` is not an issue.
 - Squashes are found by a `(#n)` title, or by the PR's diff matching a main commit.
+- Inside a squashed PR, each file is looked up by the path it had when it landed on main (not today's path), and its first add in the PR's own commits gives the order (`history_source = pr`). A file renamed inside the PR from a file that already existed before the PR was not created there, so the pair keeps the main-branch order. A file moved inside the PR as a delete + add (or in a merge commit) is dated from its first add.
 - No author names or e-mails are read.
 
 ## Check

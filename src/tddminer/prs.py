@@ -1,52 +1,12 @@
 """Pull requests kept as refs/pull/<n>/head (GitHub) or refs/pr/<n>: how each one landed, and the
-commit order inside a squashed PR, which the main branch no longer shows.
-
-A main commit is matched to the PR it squashes by, in order:
-  1. `(#n)` at the end of its title (GitHub's squash button);
-  2. `Closes/Fixes/Resolves #n` in its body (merge scripts such as Spark's), trusted only when the
-     commit touches the same files as the PR, since in a repo with GitHub issues `Fixes #n` often
-     names an issue, and issues and PRs share one numbering;
-  3. the same content (patch-id) as the PR's whole diff, among commits no PR took by 1 or 2."""
+commit order inside a squashed PR, which the main branch no longer shows."""
 import re
 import threading
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
 
 SQUASH_TITLE = re.compile(r"\(#(\d+)\)\s*$")
-PR_IN_BODY = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)\b", re.IGNORECASE)
-BODY_MISMATCH = "named in the body of a main commit whose files differ from the PR's"
 PR_REF = re.compile(r"^refs/(?:pull/(\d+)/head|pr/(\d+))$")
-
-
-def pr_number(message):
-    """(n, "title") if the title ends in `(#n)`, else (n, "body") for the last `Closes/Fixes/Resolves #n`
-    in the body (a merge script appends its own last), else (None, None)."""
-    subject, _, body = (message or "").partition("\n")
-    m = SQUASH_TITLE.search(subject)
-    if m:
-        return int(m.group(1)), "title"
-    found = PR_IN_BODY.findall(body)
-    return (int(found[-1]), "body") if found else (None, None)
-
-
-def files_touched(commit):
-    """Every path a commit's changes name, old and new (a rename counts as both)."""
-    return frozenset(p for _, old, new in commit.changes for p in (old, new))
-
-
-@dataclass
-class Landing:
-    """How one PR landed, filled in over the two rounds in `PullRequests.__init__`."""
-    n: int
-    row: dict
-    base: str = ""
-    commits: list = field(default_factory=list)
-    paths: frozenset | None = None     # files the PR's whole diff touches, once worked out
-    main: str | None = None            # the main commit it landed as
-    how: str = ""
-    mismatch: bool = False             # a main commit names it in its body, but touches other files
-    open: bool = False                 # still needs a content match
 
 
 class PullRequests:
@@ -57,87 +17,59 @@ class PullRequests:
         self._patch_ids = {}                       # main commit -> patch-id, worked out only when needed
         self._lock = threading.Lock()
         self._pr_changes, self._exists_cache = {}, {}
-        self.titled, self.body_named = {}, defaultdict(list)    # PR number -> main commit(s) naming it
+        self.titled = {}
         for c in history.commits:
-            n, where = pr_number(c.message) if len(c.parents) == 1 else (None, None)
-            if where == "title":
-                self.titled.setdefault(n, c.sha)
-            elif where == "body":
-                self.body_named[n].append(c.sha)
+            m = SQUASH_TITLE.search(c.message.splitlines()[0] if c.message else "")
+            if m and len(c.parents) == 1:
+                self.titled.setdefault(int(m.group(1)), c.sha)
         refs = {}
         for line in git.run("for-each-ref", "--format=%(refname) %(objectname)", "refs/pull", "refs/pr").splitlines():
             ref, sha = line.split()
             m = PR_REF.match(ref)
             if m:
                 refs.setdefault(int(m.group(1) or m.group(2)), sha)
-        # Each PR is worked out on its own, several at once, in two rounds. First every PR takes the main
-        # commit that names it. Then the PRs still without one are matched by content, among the commits
-        # no PR took by name: a commit whose message names a PR belongs to that PR, but a commit that names
-        # a PR which already has another commit (a wrong or reused number) is still free.
+        # each PR is worked out on its own, several at once; results are applied in PR order as before
         with ThreadPoolExecutor(max(1, workers)) as pool:
-            landings = list(pool.map(lambda item: self._land_by_name(*item), sorted(refs.items())))
-            self._claimed = frozenset(x.main for x in landings if x.main)
-            list(pool.map(self._land_by_content, [x for x in landings if x.open]))
-        for x in landings:                                   # applied in PR order
-            self.rows.append(x.row)
-            if x.main and x.main in self.squashed:           # two PRs with the same content: keep the first
-                x.row.update(landed_as="not landed", error=f"same content as PR {self.squashed[x.main][0]}, "
-                                                           f"already mapped to this main commit")
-            elif x.main:
-                x.row.update(main_commit=x.main, landed_as=x.how)
-                self.squashed[x.main] = (x.n, x.commits)
+            landed = list(pool.map(lambda item: self._land(*item), sorted(refs.items())))
+        for row, squash in landed:
+            self.rows.append(row)
+            if squash:
+                self.squashed[squash[0]] = squash[1]
         self._heads = {row["pr_number"]: row["pr_head"] for row in self.rows}
 
-    def _land_by_name(self, n, head):
-        """Round one for PR `n`: its commits, whether it was merged as is, and the main commit naming it."""
-        x = Landing(n, {"pr_number": n, "pr_head": head, "main_commit": "", "n_pr_commits": 0,
-                        "n_merge_commits_dropped": 0, "fetched": True, "error": "", "landed_as": "not landed"})
+    def _land(self, n, head):
+        row = {"pr_number": n, "pr_head": head, "main_commit": "", "n_pr_commits": 0,
+               "n_merge_commits_dropped": 0, "fetched": True, "error": "", "landed_as": "not landed"}
+        squash = None
         if not self.git.ok("merge-base", head, "HEAD"):
-            x.row["error"] = "no history in common with the main branch"
-            return x
+            row["error"] = "no history in common with the main branch"
+            return row, squash
         try:
-            x.base = self.git.run("merge-base", head, "HEAD").strip()
-            listed = self.git.run("rev-list", "--reverse", "--topo-order", "--parents", f"{x.base}..{head}").splitlines()
-            x.commits = [l.split()[0] for l in listed if len(l.split()) <= 2]
-            x.row["n_pr_commits"] = len(x.commits)
-            x.row["n_merge_commits_dropped"] = len(listed) - len(x.commits)
+            base = self.git.run("merge-base", head, "HEAD").strip()
+            listed = self.git.run("rev-list", "--reverse", "--topo-order", "--parents", f"{base}..{head}").splitlines()
+            commits = [l.split()[0] for l in listed if len(l.split()) <= 2]
+            row["n_pr_commits"] = len(commits)
+            row["n_merge_commits_dropped"] = len(listed) - len(commits)
             if head in self.history.by_sha:
-                x.row.update(main_commit=head, landed_as="merged")
-                return x
-            x.main, x.how = self.titled.get(n), "squashed (title)"
-            if not x.main and n in self.body_named:
-                x.paths = self._pr_files(x.base, head)
-                x.main = next((s for s in self.body_named[n]
-                               if files_touched(self.history.by_sha[s]) == x.paths), None)
-                x.how, x.mismatch = "squashed (body)", x.main is None
-            x.open = x.main is None
+                row.update(main_commit=head, landed_as="merged")
+                return row, squash
+            main, how = self.titled.get(n), "squashed (title)"
+            if not main:
+                main, how = self._match_by_content(base, head), "one commit (same content)"
+            if main:
+                row.update(main_commit=main, landed_as=how)
+                squash = (main, (n, commits))
         except RuntimeError as e:
-            x.row["error"] = str(e)
-        return x
+            row["error"] = str(e)
+        return row, squash
 
-    def _land_by_content(self, x):
-        """Round two for a PR no main commit names (or names with other files)."""
-        try:
-            x.main = self._match_by_content(x.base, x.row["pr_head"], x.paths)
-        except RuntimeError as e:
-            x.row["error"] = str(e)
-            return
-        x.how = "one commit (same content)"
-        if not x.main and x.mismatch:
-            x.row["error"] = BODY_MISMATCH
-
-    def _pr_files(self, base, head):
-        """Every path the PR's whole diff touches. Renames are off, so a rename shows both paths,
-        the same set `files_touched` gives for a main commit that Git saw as a rename."""
-        return frozenset(self.git.run("diff", "--name-only", "--no-renames", base, head).splitlines())
-
-    def _match_by_content(self, base, head, paths=None):
-        """A squash that does not name its PR: the PR's whole diff equals one main commit.
+    def _match_by_content(self, base, head):
+        """A squash without '(#n)' in its title: the PR's whole diff equals one main commit.
         Equal diffs touch the same files, so only main commits touching exactly the PR's files are compared,
-        and the full diff is only made for PRs that have such a commit. Commits another PR took by name are
-        skipped. Where several main commits match, the one `git log` lists last wins."""
-        paths = self._pr_files(base, head) if paths is None else paths
-        candidates = [sha for sha in self._main_commits_touching().get(paths, ()) if sha not in self._claimed]
+        and the full diff is only made for PRs that have such a commit. Where several main commits match,
+        the one `git log` lists last wins, as in a single pass over all of them."""
+        paths = frozenset(self.git.run("diff", "--name-only", "--no-renames", base, head).splitlines())
+        candidates = self._main_commits_touching().get(paths)
         if not candidates:
             return None
         pid = self.git.pipe(["diff", base, head], ["patch-id", "--stable"]).split()
@@ -152,7 +84,8 @@ class PullRequests:
             if self._by_paths is None:
                 by_paths = defaultdict(list)
                 for sha in self.git.run("rev-list", "--no-merges", "HEAD").split():   # `git log` order
-                    by_paths[files_touched(self.history.by_sha[sha])].append(sha)
+                    changes = self.history.by_sha[sha].changes
+                    by_paths[frozenset(p for _, old, new in changes for p in (old, new))].append(sha)
                 self._by_paths = by_paths
         return self._by_paths
 
