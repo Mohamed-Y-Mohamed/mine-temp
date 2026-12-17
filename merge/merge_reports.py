@@ -1,7 +1,7 @@
 """One-off: merge every repo's report.xlsx in a results folder into one workbook. One tab per table,
 all repos stacked, 'repo' column first, commit and PR links rebuilt with the same rule as tdd-miner.
 An 'overview' tab gives one row per repo.
-usage: python merge_reports.py <results dir> <out.xlsx>"""
+usage: python merge_reports.py <results dir> <out.xlsx> [repo list file: only these repos]"""
 import os, sys
 from collections import Counter
 
@@ -11,6 +11,7 @@ from openpyxl.cell import WriteOnlyCell
 from openpyxl.styles import Font, PatternFill
 
 res, out = sys.argv[1:3]
+KEEP = {l.strip().rstrip("/").rsplit("/", 1)[-1] for l in open(sys.argv[3]) if l.strip()} if len(sys.argv) > 3 else None
 LINK_COLUMNS = {"test_commit", "prod_commit", "main_commit", "pr_head", "restructure_commit", "head_commit", "pr_number"}
 LINK_FONT = Font(color="0563C1", underline="single")
 BOLD = Font(bold=True)
@@ -31,7 +32,7 @@ def link(col, row, web):
     return f"{web}/commit/{value}"
 
 
-repos = sorted(r for r in os.listdir(res) if os.path.isfile(f"{res}/{r}/report.xlsx"))
+repos = sorted(r for r in os.listdir(res) if os.path.isfile(f"{res}/{r}/report.xlsx") and (KEEP is None or r in KEEP))
 tables, columns, rows = [], {}, {}
 overview = []
 for repo in repos:

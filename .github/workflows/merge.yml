@@ -1,0 +1,44 @@
+# One-off: merge the per-repo reports of the two 250-repo runs (branch code) into one workbook each.
+name: Merge reports (250, branch code)
+
+on:
+  push:
+    branches: [repo-miner-body]
+    paths:
+      - ".github/workflows/merge.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: result-500-body
+          path: seed104
+          run-id: 50013045054
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: result-250-5seeds
+          path: fiveseeds
+          run-id: 50016474634
+          github-token: ${{ github.token }}
+      - run: pip install openpyxl
+      - name: Merge
+        run: |
+          mkdir -p merged/result-250-seed104-branch merged/result-250-5seeds-branch
+          python merge/merge_reports.py seed104 merged/result-250-seed104-branch/all_reports.xlsx run/result-250.txt
+          python merge/merge_reports.py fiveseeds merged/result-250-5seeds-branch/all_reports.xlsx run/result-250-5seeds.txt
+          ls -la merged/*/
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add merged
+          git commit -m "Merged reports: result-250 seed 104 and five seeds (branch code)"
+          git pull --rebase origin repo-miner-body && git push origin HEAD:repo-miner-body
