@@ -1,0 +1,44 @@
+# One-off: compare the second mining runs of result-250 (seed 104) and result-250-5seeds with the first runs.
+# Same code, same lists, same snapshot pin. Writes determinism/*.md and commits them.
+name: Determinism check
+
+on:
+  push:
+    branches: [repo-miner-body]
+    paths:
+      - ".github/workflows/determinism.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: result-500-body, path: old104, run-id: 50013045054, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: result-250, path: new104, run-id: 52097202000, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: result-250-5seeds, path: old5s, run-id: 50016474634, github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: result-250-5seeds, path: new5s, run-id: 52097210153, github-token: "${{ github.token }}"}
+      - run: pip install openpyxl
+      - name: Compare
+        run: |
+          python determinism/compare.py old104 new104 run/result-250.txt "result-250 seed 104 (first run 50013045054, second run 52097202000)" determinism/result-250-seed104.md
+          python determinism/compare.py old5s new5s run/result-250-5seeds.txt "result-250-5seeds (first run 50016474634, second run 52097210153)" determinism/result-250-5seeds.md
+      - name: Merge the second seed 104 run into one workbook
+        run: |
+          mkdir -p merged/result-250-seed104-rerun
+          python merge/merge_reports.py new104 merged/result-250-seed104-rerun/all_reports.xlsx run/result-250.txt
+      - name: Commit
+        run: |
+          git add merged/result-250-seed104-rerun
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add determinism/*.md
+          git commit -m "Determinism check results: second run vs first run (result-250 seed 104 and five seeds)"
+          git pull --rebase origin repo-miner-body && git push origin HEAD:repo-miner-body
