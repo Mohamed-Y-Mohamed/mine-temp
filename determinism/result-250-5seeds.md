@@ -1,0 +1,490 @@
+# Determinism check: result-250-5seeds (first run 50016474634, second run 52097210153)
+
+- Repos in list: 250
+- Identical reports: 98
+- Reports that differ: 152
+- Missing a report in one run: 0
+
+## Headline counts
+
+| count | first run | second run |
+|---|---|---|
+| concurrent | 14 | 14 |
+| not_pairs | 146445 | 146445 |
+| pairs | 33509 | 33509 |
+| same_commit | 14730 | 14730 |
+| test_after | 17781 | 17781 |
+| test_before | 984 | 984 |
+| trusted_test_first | 75 | 75 |
+
+## Differences
+
+- **activemq-openwire**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **ambari-logsearch**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **ant-antlibs-props**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **aries-cdi**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **asterixdb**
+  - pr_map: 79 rows vs 199 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 79 rows vs 199 rows
+- **asterixdb-hyracks**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **axis-axis2-java-core**
+  - pr_map: 1343 rows vs 1345 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1343 rows vs 1345 rows
+- **beam-starter-java**
+  - pr_map: 186 rows vs 187 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 186 rows vs 187 rows
+- **brooklyn-library**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **camel**
+  - pr_map: 32059 rows vs 32692 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 32059 rows vs 32692 rows
+- **camel-quarkus**
+  - pr_map: 6479 rows vs 6510 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 6479 rows vs 6510 rows
+- **camel-quarkus-examples**
+  - pr_map: 656 rows vs 661 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 656 rows vs 661 rows
+- **camel-spring-boot-examples**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **cassandra**
+  - pr_map: 5536 rows vs 5552 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 5536 rows vs 5552 rows
+- **cassandra-ecosystem**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **cassandra-in-jvm-dtest-api**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **cassandra-sidecar**
+  - pr_map: 408 rows vs 409 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 408 rows vs 409 rows
+- **commons-bcel**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **commons-bsf**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **commons-exec**
+  - pr_map: 329 rows vs 330 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 329 rows vs 330 rows
+- **commons-jci**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **commons-jcs**
+  - pr_map: 432 rows vs 434 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 432 rows vs 434 rows
+- **commons-lang**
+  - pr_map: 1944 rows vs 1954 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1944 rows vs 1954 rows
+- **commons-vfs**
+  - pr_map: 811 rows vs 813 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 811 rows vs 813 rows
+- **commons-weaver**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **cordova-plugin-compat**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **creadur-rat**
+  - pr_map: 819 rows vs 860 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 819 rows vs 860 rows
+- **cxf-fediz**
+  - pr_map: 551 rows vs 585 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 551 rows vs 585 rows
+- **cxf-xjc-utils**
+  - pr_map: 446 rows vs 448 rows
+  - pr_extras: 446 rows vs 448 rows
+- **directory-kerby**
+  - pr_map: 754 rows vs 796 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 754 rows vs 796 rows
+- **directory-ldap-api**
+  - pr_map: 1 rows differ in columns {'pr_head': 1, 'n_pr_commits': 1}
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **directory-scimple**
+  - pr_map: 1279 rows vs 1291 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1279 rows vs 1291 rows
+- **druid**
+  - pr_map: 15686 rows vs 15783 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 15686 rows vs 15783 rows
+- **dubbo-feature-test**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **dubbo-initializer**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **eventmesh-dashboard**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **fineract-business-intelligence**
+  - pr_map: 148 rows vs 165 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 148 rows vs 165 rows
+- **fineract-cn-permitted-feign-client**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **fineract-cn-service-starter**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **flink**
+  - pr_map: 30399 rows vs 30464 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 30399 rows vs 30464 rows
+- **flink-agents**
+  - pr_map: 905 rows vs 997 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 905 rows vs 997 rows
+- **flink-benchmarks**
+  - pr_map: 1 rows differ in columns {'pr_head': 1}
+- **flink-connector-elasticsearch**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **flink-connector-hive**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **flink-connector-kafka**
+  - pr_map: 388 rows vs 396 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 388 rows vs 396 rows
+- **flink-connector-opensearch**
+  - pr_map: 93 rows vs 95 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 93 rows vs 95 rows
+- **flink-statefun**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **fluss**
+  - pr_map: 3027 rows vs 3111 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 3027 rows vs 3111 rows
+- **freemarker**
+  - pr_map: 143 rows vs 144 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 143 rows vs 144 rows
+- **geode**
+  - pr_map: 8175 rows vs 8202 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 8175 rows vs 8202 rows
+- **geronimo-javamail**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **geronimo-jwt-auth**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **hbase**
+  - pr_map: 9093 rows vs 9124 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 9093 rows vs 9124 rows
+- **hive**
+  - pr_map: 7057 rows vs 7073 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 7057 rows vs 7073 rows
+- **hop**
+  - pr_map: 5617 rows vs 5751 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 5617 rows vs 5751 rows
+- **hugegraph**
+  - pr_map: 1614 rows vs 1641 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1614 rows vs 1641 rows
+- **hugegraph-commons**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **hugegraph-toolchain**
+  - pr_map: 724 rows vs 726 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 724 rows vs 726 rows
+- **iceberg**
+  - pr_map: 14261 rows vs 14397 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 14261 rows vs 14397 rows
+- **incubator-kie-optaplanner-quickstarts**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-myriad**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-retired-tamaya-sandbox**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-seata-samples**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-taverna-engine**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-tuweni**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **incubator-weex-playground**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **iotdb-extras**
+  - pr_map: 140 rows vs 141 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 140 rows vs 141 rows
+- **jackrabbit-filevault**
+  - pr_map: 483 rows vs 484 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 483 rows vs 484 rows
+- **jackrabbit-oak**
+  - pr_map: 3345 rows vs 3357 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 3345 rows vs 3357 rows
+- **james-jspf**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **james-mime4j**
+  - pr_map: 160 rows vs 164 rows
+  - pr_extras: 160 rows vs 164 rows
+- **jmeter**
+  - pr_map: 1504 rows vs 1517 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1504 rows vs 1517 rows
+- **karaf-decanter**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **karaf-webconsole**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **kyuubi-shaded**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **logging-flume-mongodb**
+  - pr_map: 27 rows vs 32 rows
+  - pr_extras: 27 rows vs 32 rows
+- **logging-log4j-flume**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **logging-slf4j**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **manifoldcf-integration-solr-9x**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **maven-dependency-tree**
+  - pr_map: 101 rows vs 103 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 101 rows vs 103 rows
+- **maven-deploy-plugin**
+  - pr_map: 286 rows vs 290 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 286 rows vs 290 rows
+- **maven-doxia-sitetools**
+  - pr_map: 394 rows vs 401 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 394 rows vs 401 rows
+- **maven-filtering**
+  - pr_map: 306 rows vs 311 rows
+  - pr_extras: 306 rows vs 311 rows
+- **maven-help-plugin**
+  - pr_map: 236 rows vs 238 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 236 rows vs 238 rows
+- **maven-install-plugin**
+  - pr_map: 318 rows vs 320 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 318 rows vs 320 rows
+- **maven-invoker-plugin**
+  - pr_map: 452 rows vs 466 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 452 rows vs 466 rows
+- **maven-jar-plugin**
+  - pr_map: 340 rows vs 346 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 340 rows vs 346 rows
+- **maven-jarsigner-plugin**
+  - pr_map: 106 rows vs 109 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 106 rows vs 109 rows
+- **maven-jmod-plugin**
+  - pr_map: 111 rows vs 121 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 111 rows vs 121 rows
+- **maven-project-info-reports-plugin**
+  - pr_map: 243 rows vs 251 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 243 rows vs 251 rows
+- **maven-resolver-ant-tasks**
+  - pr_map: 156 rows vs 158 rows
+  - pr_extras: 156 rows vs 158 rows
+- **maven-script-interpreter**
+  - pr_map: 202 rows vs 205 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 202 rows vs 205 rows
+- **maven-scripting-plugin**
+  - pr_map: 80 rows vs 81 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 80 rows vs 81 rows
+- **maven-toolchains-plugin**
+  - pr_map: 139 rows vs 141 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 139 rows vs 141 rows
+- **myfaces-build-tools**
+  - pr_map: 64 rows vs 65 rows
+  - pr_extras: 64 rows vs 65 rows
+- **nutch-webapp**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **ofbiz-framework**
+  - pr_map: 2962 rows vs 3029 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 2962 rows vs 3029 rows
+- **openmeetings**
+  - pr_map: 300 rows vs 306 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 300 rows vs 306 rows
+- **openwebbeans**
+  - pr_map: 144 rows vs 159 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 144 rows vs 159 rows
+- **orc**
+  - pr_map: 1 rows differ in columns {'pr_head': 1, 'n_pr_commits': 1}
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **paimon**
+  - pr_map: 9523 rows vs 9689 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 9523 rows vs 9689 rows
+- **pekko-grpc-quickstart-java.g8**
+  - pr_map: 70 rows vs 72 rows
+  - pr_extras: 70 rows vs 72 rows
+- **poi-xmlbeans**
+  - pr_map: 179 rows vs 182 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 179 rows vs 182 rows
+- **pulsar-adapters**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **pulsar-client-reactive**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **pulsar-spring**
+  - pr_map: 34 rows vs 49 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 34 rows vs 49 rows
+- **qpid-broker-j**
+  - pr_map: 513 rows vs 515 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 513 rows vs 515 rows
+- **qpid-jms**
+  - pr_map: 77 rows vs 78 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 77 rows vs 78 rows
+- **ranger**
+  - pr_map: 1434 rows vs 1452 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1434 rows vs 1452 rows
+- **rocketmq**
+  - pr_map: 5642 rows vs 5678 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 5642 rows vs 5678 rows
+- **rocketmq-externals**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **roller**
+  - pr_map: 448 rows vs 455 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 448 rows vs 455 rows
+- **sdap-ningester**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **seatunnel**
+  - pr_map: 8481 rows vs 8659 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 8481 rows vs 8659 rows
+- **seatunnel-shade**
+  - pr_map: 29 rows vs 31 rows
+  - pr_extras: 29 rows vs 31 rows
+- **servicecomb-samples**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **shardingsphere**
+  - pr_map: 28230 rows vs 28280 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 28230 rows vs 28280 rows
+- **sling-maven-launchpad-plugin**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-auth-oauth-client**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-commons-metrics-rrd4j**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-distribution-core**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-distribution-it**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-feature-cpconverter**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-installer-provider-installhook**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-javax-activation**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-jcr-repoinit**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-launchpad-base**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-resource-filter**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-scripting-core**
+  - pr_map: 43 rows vs 44 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 43 rows vs 44 rows
+- **sling-org-apache-sling-scripting-sightly-compiler**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-servlets-annotations**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-sitemap**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sling-org-apache-sling-starter**
+  - pr_map: 719 rows vs 720 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 719 rows vs 720 rows
+- **sling-org-apache-sling-testing-sling-mock**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **sourcelume-tooling**
+  - pr_map: 16 rows vs 20 rows
+  - pr_extras: 16 rows vs 20 rows
+- **streampipes-extensions**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **struts-intellij-plugin**
+  - pr_map: 143 rows vs 146 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 143 rows vs 146 rows
+- **synapse**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **syncope**
+  - pr_map: 1667 rows vs 1673 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1667 rows vs 1673 rows
+- **tapestry-5**
+  - pr_map: 71 rows vs 72 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 71 rows vs 72 rows
+- **tomcat-taglibs-standard**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **tsfile**
+  - pr_map: 1122 rows vs 1173 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1122 rows vs 1173 rows
+- **tsfile-viewer**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **turbine-core**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **turbine-fulcrum-intake**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **uima-ducc**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **uniffle**
+  - pr_map: 1687 rows vs 1695 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 1687 rows vs 1695 rows
+- **velocity-tools**
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+- **wicket**
+  - pr_map: 2003 rows vs 2137 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 2003 rows vs 2137 rows
+- **ws-wss4j**
+  - pr_map: 792 rows vs 798 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 792 rows vs 798 rows
+- **ws-xmlschema**
+  - pr_map: 206 rows vs 208 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 206 rows vs 208 rows
+- **zeppelin**
+  - pr_map: 5677 rows vs 5700 rows
+  - repo_profile: 1 rows differ in columns {'runtime_s': 1}
+  - pr_extras: 5677 rows vs 5700 rows
+
+## Cells that differ, by sheet and column
+
+- repo_profile / runtime_s: 142
+- pr_map / pr_head: 3
+- pr_map / n_pr_commits: 2
+
+## run_log.csv columns that differ (per repo)
+
+- seconds: 225 repos
